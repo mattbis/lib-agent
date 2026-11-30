@@ -4,12 +4,8 @@
 
 /**
  * canonical `AGENTS.md` downstream project stamper (`libag_agent_init.mjs`)
- * stamps `res/template/AGENTS.md` into an arbitrary target repository:
- *   - on origin hosts (`TREE` or `SHRUB`, or with `+local`), binds the normalized
- *     local `lib-agent` checkout path (Windows drive, Git Bash, or POSIX) plus
- *     canonical GitHub fallback (`https://github.com/mattbis/lib-agent`)
- *   - on non-origin machines (or with `+public`), binds strictly the canonical
- *     upstream GitHub URL (`https://github.com/mattbis/lib-agent/blob/main/AGENTS.md`)
+ * stamps `res/template/AGENTS.md` into an arbitrary target repository using
+ * `.libagrc` (`~/.libagrc`, `<lib-agent>/.libagrc`, `$LIBAGRC`, or `+rc=<path>`).
  */
 
 // 1p
@@ -21,126 +17,48 @@ import { fileURLToPath } from 'node:url'
 
 // 2p
 import { fastpass_file_exists, fastpass_get_opt, fastpass_invariant, fastpass_resolve_root } from './libag_agent_fastpass.mjs'
+import {
+    LIBAG_RC_DEFAULTS,
+    LIBAG_RC_MODES,
+    rc_is_origin_host,
+    rc_load_config,
+    rc_normalize_input_path,
+    rc_resolve_mode_detail,
+    rc_to_gitbash_path,
+    rc_to_slash_path
+} from './libag_rc.mjs'
 
 // 3p
 // (none - zero external npm dependencies in Free Software core)
 
-export const AGENT_INIT_REF_MODES= Object.freeze({
-    auto: 'auto',
-    local: 'local',
-    public: 'public'
-})
-
-export const AGENT_INIT_ORIGIN_HOSTS= Object.freeze([
-    'TREE',
-    'SHRUB'
-])
+export const AGENT_INIT_REF_MODES= LIBAG_RC_MODES
 
 export const AGENT_INIT_DEFAULTS= Object.freeze({
     template_rel: 'res/template/AGENTS.md',
     output_filename: 'AGENTS.md',
-    repo_url: 'https://github.com/mattbis/lib-agent',
-    repo_blob_base: 'https://github.com/mattbis/lib-agent/blob/main',
-    repo_tree_base: 'https://github.com/mattbis/lib-agent/tree/main',
+    repo_url: LIBAG_RC_DEFAULTS.repo_url,
+    repo_branch: LIBAG_RC_DEFAULTS.repo_branch,
     notes_heading: '## 3. Project-Specific Notes'
 })
 
-export function agent_init_is_origin_host(hostname) {
-    if (typeof hostname !== 'string') {
-        return false
-    }
-    var trimmed= hostname.trim()
-    if (trimmed.length === 0) {
-        return false
-    }
-    var short_name= trimmed.split('.')[0].toUpperCase()
-    return AGENT_INIT_ORIGIN_HOSTS.includes(short_name)
-}
+export const agent_init_is_origin_host= rc_is_origin_host
+export const agent_init_normalize_input_path= rc_normalize_input_path
+export const agent_init_to_slash_path= rc_to_slash_path
+export const agent_init_to_gitbash_path= rc_to_gitbash_path
+export const agent_init_resolve_mode_detail= rc_resolve_mode_detail
 
-export function agent_init_normalize_input_path(raw_path, platform= process.platform, home_dir= os.homedir()) {
-    fastpass_invariant(typeof raw_path === 'string' && raw_path.trim().length > 0, 'agent_init_normalize_input_path: non-empty path required')
-    var p= raw_path.trim()
-
-    if (p === '~') {
-        p= home_dir
-    } else if (p.startsWith('~/') || p.startsWith('~\\')) {
-        p= path.join(home_dir, p.slice(2))
-    }
-
-    if (platform === 'win32') {
-        var bare_drive= /^([a-zA-Z]):$/.exec(p)
-        if (bare_drive !== null) {
-            return bare_drive[1].toUpperCase() + ':\\'
-        }
-        var msys_match= /^\/(?:mnt\/|cygdrive\/)?([a-zA-Z])(\/.*|$)/.exec(p)
-        if (msys_match !== null) {
-            var drive_letter= msys_match[1].toUpperCase()
-            var rest_win= (msys_match[2] || '/').replace(/\//g, '\\')
-            return path.win32.normalize(drive_letter + ':' + rest_win)
-        }
-        if (/^[a-zA-Z]:[\\/]/.test(p)) {
-            return path.win32.normalize(p[0].toUpperCase() + p.slice(1))
-        }
-        return path.resolve(p)
-    }
-
-    var win_on_posix= /^([a-zA-Z]):[\\/](.*)$/.exec(p)
-    if (win_on_posix !== null) {
-        var drv_lower= win_on_posix[1].toLowerCase()
-        var tail_posix= win_on_posix[2].replace(/\\/g, '/')
-        return '/mnt/' + drv_lower + '/' + tail_posix
-    }
-    return path.resolve(p)
-}
-
-export function agent_init_to_slash_path(abs_path) {
-    var clean= abs_path.replace(/\\/g, '/')
-    if (/^[a-zA-Z]:\//.test(clean)) {
-        clean= clean[0].toUpperCase() + clean.slice(1)
-    }
-    if (clean.length > 1 && clean.endsWith('/') && !/^[A-Z]:\/$/.test(clean)) {
-        clean= clean.slice(0, -1)
-    }
-    return clean
-}
-
-export function agent_init_to_gitbash_path(slash_path) {
-    var m= /^([A-Za-z]):(?:\/(.*))?$/.exec(slash_path)
-    if (m === null) {
-        return null
-    }
-    var suffix= m[2] ? '/' + m[2] : ''
-    return '/' + m[1].toLowerCase() + suffix
-}
-
-export function agent_init_resolve_effective_mode(ref_mode, hostname) {
-    if (ref_mode === AGENT_INIT_REF_MODES.local) {
-        return AGENT_INIT_REF_MODES.local
-    }
-    if (ref_mode === AGENT_INIT_REF_MODES.public) {
-        return AGENT_INIT_REF_MODES.public
-    }
-    return agent_init_is_origin_host(hostname)
-        ? AGENT_INIT_REF_MODES.local
-        : AGENT_INIT_REF_MODES.public
-}
-
-export function agent_init_build_reference_block(lib_root_abs, effective_mode, is_origin) {
-    var blob= AGENT_INIT_DEFAULTS.repo_blob_base
-    var tree= AGENT_INIT_DEFAULTS.repo_tree_base
-    var repo= AGENT_INIT_DEFAULTS.repo_url
+export function agent_init_build_reference_block(lib_root_abs, effective_mode, reason, repo_url, repo_branch) {
+    var repo= (repo_url || AGENT_INIT_DEFAULTS.repo_url).replace(/\/+$/, '')
+    var branch= repo_branch || AGENT_INIT_DEFAULTS.repo_branch
+    var blob= repo + '/blob/' + branch
+    var dir_url= repo + '/tree/' + branch
 
     if (effective_mode === AGENT_INIT_REF_MODES.local) {
-        var slash_root= agent_init_to_slash_path(lib_root_abs)
-        var bash_root= agent_init_to_gitbash_path(slash_root)
-        var shell_hint= bash_root !== null
-            ? ' (Git Bash / MSYS2: `' + bash_root + '`)'
-            : ''
-        var origin_note= is_origin
-            ? 'origin host (`TREE` / `SHRUB`)'
-            : 'explicit `+local` checkout'
+        var slash_root= rc_to_slash_path(lib_root_abs)
+        var bash_root= rc_to_gitbash_path(slash_root)
+        var shell_hint= bash_root !== null ? ' (Git Bash / MSYS2: `' + bash_root + '`)' : ''
         return [
-            '- **Primary Local `lib-agent` Checkout (`--offline` preferred — ' + origin_note + '):** `' + slash_root + '`' + shell_hint,
+            '- **Primary Local `lib-agent` Checkout (`--offline` preferred — ' + reason + '):** `' + slash_root + '`' + shell_hint,
             '    - Committed Root `AGENTS.md`: `' + slash_root + '/AGENTS.md`',
             '    - Universal AI Fast-Pass (`.agent.txt`): `' + slash_root + '/res/agent/current/rules-fastpass.agent.txt`',
             '    - Universal Human Index: `' + slash_root + '/res/agent/current/rules-fastpass.md`',
@@ -162,8 +80,8 @@ export function agent_init_build_reference_block(lib_root_abs, effective_mode, i
         '    - Universal Human Index: [`' + blob + '/res/agent/current/rules-fastpass.md`](' + blob + '/res/agent/current/rules-fastpass.md)',
         '    - Master Multi-Language Jump Table: [`' + blob + '/doc/agent-jump-table.md`](' + blob + '/doc/agent-jump-table.md)',
         '    - Epistemic Critique & Pre-Action Gate: [`' + blob + '/doc/prompts/self-critical-agent.md`](' + blob + '/doc/prompts/self-critical-agent.md)',
-        '    - Per-Language Fast-Pass Specs (`src-{mjs,go,rs,cpp,zig,java,py3,cs,kt,c}`): [`' + tree + '/res`](' + tree + '/res)',
-        '- **Local Offline Checkout (optional):** If you have cloned `lib-agent` locally, run `./local/sh/agent-init.sh <project-dir> +local +force` (or `agent-init.cmd`) to bind your local path alongside the canonical GitHub URL.'
+        '    - Per-Language Fast-Pass Specs (`src-{mjs,go,rs,cpp,zig,java,py3,cs,kt,c}`): [`' + dir_url + '/res`](' + dir_url + '/res)',
+        '- **Local Offline Checkout (optional):** Configure `~/.libagrc` (`ref_mode= local` — template at [`res/template/libagrc`](' + blob + '/res/template/libagrc)) or pass `+local` when running `agent-init`.'
     ].join('\n')
 }
 
@@ -172,8 +90,12 @@ export function agent_init_render_template(template_text, params) {
     var project_name= fastpass_get_opt(params, 'project_name', 'project')
     var source_mode= fastpass_get_opt(params, 'source_mode', 'upstream-canonical')
     var ref_block= fastpass_get_opt(params, 'reference_block', '')
+    var repo_url= fastpass_get_opt(params, 'repo_url', AGENT_INIT_DEFAULTS.repo_url).replace(/\/+$/, '')
+    var repo_branch= fastpass_get_opt(params, 'repo_branch', AGENT_INIT_DEFAULTS.repo_branch)
 
     return template_text
+        .replace(/https:\/\/github\.com\/mattbis\/lib-agent\/blob\/main/g, repo_url + '/blob/' + repo_branch)
+        .replace(/https:\/\/github\.com\/mattbis\/lib-agent/g, repo_url)
         .replace(/\{\{PROJECT_NAME\}\}/g, project_name)
         .replace(/\{\{LIBAG_SOURCE_MODE\}\}/g, source_mode)
         .replace(/\{\{LIBAG_REFERENCE_BLOCK\}\}/g, ref_block)
@@ -189,17 +111,19 @@ export function agent_init_preserve_notes(rendered_text, existing_text) {
     if (old_idx === -1 || new_idx === -1) {
         return rendered_text
     }
-    var old_tail= existing_text.slice(old_idx + heading.length)
-    return rendered_text.slice(0, new_idx + heading.length) + old_tail
+    return rendered_text.slice(0, new_idx + heading.length) + existing_text.slice(old_idx + heading.length)
 }
 
 export function agent_init_init_ctx(options= Object.create(null)) {
     var ctx= Object.create(null)
-    ctx.lib_root= fastpass_get_opt(options, 'lib_root', fastpass_resolve_root())
+    ctx.lib_root= fastpass_get_opt(options, 'lib_root', null)
     ctx.target_dir= fastpass_get_opt(options, 'target_dir', null)
     ctx.project_name= fastpass_get_opt(options, 'project_name', null)
     ctx.ref_mode= fastpass_get_opt(options, 'ref_mode', AGENT_INIT_REF_MODES.auto)
     ctx.hostname= fastpass_get_opt(options, 'hostname', os.hostname())
+    ctx.rc_file= fastpass_get_opt(options, 'rc_file', null)
+    ctx.no_rc= fastpass_get_opt(options, 'no_rc', false)
+    ctx.home_dir= fastpass_get_opt(options, 'home_dir', os.homedir())
     ctx.force= fastpass_get_opt(options, 'force', false)
     ctx.mkdir= fastpass_get_opt(options, 'mkdir', false)
     ctx.dry_run= fastpass_get_opt(options, 'dry_run', false)
@@ -222,9 +146,11 @@ export function agent_init_parse_argv(argv= []) {
     var opts= Object.create(null)
     opts.target_dir= null
     opts.project_name= null
-    opts.lib_root= fastpass_resolve_root()
+    opts.lib_root= null
     opts.ref_mode= AGENT_INIT_REF_MODES.auto
     opts.hostname= os.hostname()
+    opts.rc_file= null
+    opts.no_rc= false
     opts.force= false
     opts.mkdir= false
     opts.dry_run= false
@@ -241,6 +167,8 @@ export function agent_init_parse_argv(argv= []) {
             opts.ref_mode= AGENT_INIT_REF_MODES.local
         } else if (arg === '+public' || arg === '--public' || arg === '+github' || arg === '--github') {
             opts.ref_mode= AGENT_INIT_REF_MODES.public
+        } else if (arg === '+no-rc' || arg === '--no-rc') {
+            opts.no_rc= true
         } else if (arg === '+force' || arg === '--force' || arg === '-f') {
             opts.force= true
         } else if (arg === '+mkdir' || arg === '--mkdir' || arg === '-p') {
@@ -254,7 +182,9 @@ export function agent_init_parse_argv(argv= []) {
         } else if (arg.startsWith('+name=') || arg.startsWith('--name=')) {
             opts.project_name= arg.slice(arg.indexOf('=') + 1).trim()
         } else if (arg.startsWith('+lib-root=') || arg.startsWith('--lib-root=')) {
-            opts.lib_root= agent_init_normalize_input_path(arg.slice(arg.indexOf('=') + 1))
+            opts.lib_root= arg.slice(arg.indexOf('=') + 1).trim()
+        } else if (arg.startsWith('+rc=') || arg.startsWith('--rc=')) {
+            opts.rc_file= arg.slice(arg.indexOf('=') + 1).trim()
         } else if (arg.startsWith('+host=') || arg.startsWith('--host=')) {
             opts.hostname= arg.slice(arg.indexOf('=') + 1).trim()
         } else if (!arg.startsWith('-') && !arg.startsWith('+')) {
@@ -288,8 +218,17 @@ export async function agent_init_stamp_project(ctx) {
     fastpass_invariant(ctx && typeof ctx === 'object', 'agent_init_stamp_project: valid ctx required')
     fastpass_invariant(ctx.target_dir !== null && String(ctx.target_dir).trim().length > 0, 'target project directory is required')
 
-    var lib_root_abs= agent_init_normalize_input_path(String(ctx.lib_root))
-    var target_abs= agent_init_normalize_input_path(String(ctx.target_dir))
+    var base_root= ctx.lib_root ? rc_normalize_input_path(String(ctx.lib_root)) : fastpass_resolve_root()
+    var rc_cfg= await rc_load_config({
+        home_dir: ctx.home_dir,
+        lib_root: base_root,
+        rc_file: ctx.rc_file,
+        no_rc: ctx.no_rc
+    })
+    var lib_root_abs= ctx.lib_root
+        ? base_root
+        : (rc_cfg.lib_root ? rc_normalize_input_path(rc_cfg.lib_root) : base_root)
+    var target_abs= rc_normalize_input_path(String(ctx.target_dir))
     var tpl_abs= path.resolve(lib_root_abs, AGENT_INIT_DEFAULTS.template_rel)
     fastpass_invariant(await fastpass_file_exists(tpl_abs), 'template file missing: ' + tpl_abs)
     await agent_init_ensure_target_dir(target_abs, ctx.mkdir, ctx.dry_run)
@@ -298,18 +237,18 @@ export async function agent_init_stamp_project(ctx) {
     var out_exists= await fastpass_file_exists(out_abs)
     fastpass_invariant(!(out_exists && !ctx.force && !ctx.dry_run), 'AGENTS.md already exists at ' + out_abs + ' (pass +force to update)')
 
-    var is_origin= agent_init_is_origin_host(ctx.hostname)
-    var effective_mode= agent_init_resolve_effective_mode(ctx.ref_mode, ctx.hostname)
-    var source_label= effective_mode === AGENT_INIT_REF_MODES.local
-        ? (is_origin ? 'local+upstream (origin host: TREE/SHRUB)' : 'local+upstream (+local checkout)')
-        : 'upstream-canonical (https://github.com/mattbis/lib-agent)'
+    var detail= rc_resolve_mode_detail(ctx.ref_mode, rc_cfg, ctx.hostname)
+    var source_label= detail.effective_mode === AGENT_INIT_REF_MODES.local
+        ? 'local+upstream (' + detail.reason + ')'
+        : 'upstream-canonical (' + rc_cfg.repo_url + ')'
 
     var project_name= ctx.project_name && ctx.project_name.length > 0 ? ctx.project_name : (path.basename(target_abs) || 'project')
-    var raw_tpl= await fs.readFile(tpl_abs, 'utf8')
-    var rendered= agent_init_render_template(raw_tpl, {
+    var rendered= agent_init_render_template(await fs.readFile(tpl_abs, 'utf8'), {
         project_name: project_name,
         source_mode: source_label,
-        reference_block: agent_init_build_reference_block(lib_root_abs, effective_mode, is_origin)
+        repo_url: rc_cfg.repo_url,
+        repo_branch: rc_cfg.repo_branch,
+        reference_block: agent_init_build_reference_block(lib_root_abs, detail.effective_mode, detail.reason, rc_cfg.repo_url, rc_cfg.repo_branch)
     })
     if (out_exists && !ctx.reset_notes) {
         rendered= agent_init_preserve_notes(rendered, await fs.readFile(out_abs, 'utf8'))
@@ -321,31 +260,30 @@ export async function agent_init_stamp_project(ctx) {
     var res= Object.create(null)
     res.ok= true
     res.project_name= project_name
-    res.hostname= ctx.hostname
-    res.is_origin_host= is_origin
-    res.effective_mode= effective_mode
-    res.source_mode= source_label
-    res.lib_root= agent_init_to_slash_path(lib_root_abs)
-    res.target_dir= agent_init_to_slash_path(target_abs)
-    res.output_file= agent_init_to_slash_path(out_abs)
-    res.dry_run= ctx.dry_run
+    res.effective_mode= detail.effective_mode
+    res.mode_reason= detail.reason
+    res.matched_origin= detail.matched_origin
+    res.rc_files= rc_cfg.loaded_files
+    res.lib_root= rc_to_slash_path(lib_root_abs)
+    res.target_dir= rc_to_slash_path(target_abs)
+    res.output_file= rc_to_slash_path(out_abs)
     res.content= rendered
     return res
 }
 
 export function agent_init_format_banner() {
     return [
-        '#:: AGENT-INIT v1.0 :: LIB-AGENT (`libag_`) DOWNSTREAM `AGENTS.md` STAMPER [GPLv3 FREE SOFTWARE]',
-        'usage: agent-init <target_dir> [+local | +public] [+name=<proj>] [+mkdir] [+force] [+dry-run] [+json]',
+        '#:: AGENT-INIT v1.1 :: LIB-AGENT (`libag_`) DOWNSTREAM `AGENTS.md` STAMPER [GPLv3 FREE SOFTWARE]',
+        'usage: agent-init <target_dir> [+local | +public] [+rc=<path> | +no-rc] [+name=<proj>] [+mkdir] [+force] [+dry-run] [+json]',
         '',
-        'origin & reference behavior:',
-        '    auto (default)  on TREE or SHRUB -> local `lib-agent` checkout path + canonical GitHub fallback',
-        '                    on any other host -> canonical `https://github.com/mattbis/lib-agent/blob/main/AGENTS.md`',
-        '    +local          force local checkout path + GitHub fallback on non-TREE/SHRUB machines',
-        '    +public         force public canonical GitHub URL only (omit local drive paths)',
+        'configuration & reference resolution:',
+        '    .libagrc        loads `~/.libagrc`, `<lib-agent>/.libagrc`, and `$LIBAGRC` (`res/template/libagrc`)',
+        '                    supports `ref_mode= local|public|auto`, `origin_hosts= ...`, `lib_root= ...`, `repo_url= ...`',
+        '    +local          force local checkout path + canonical GitHub fallback',
+        '    +public         force canonical GitHub URLs only (omit local drive paths)',
+        '    +rc=<path>      load an explicit `.libagrc` file; `+no-rc` ignores ambient `.libagrc` files',
         '    +mkdir          create `<target_dir>` if it does not exist yet',
         '    +force          update an existing `AGENTS.md` (preserves `## 3. Project-Specific Notes`)',
-        '    +reset-notes    discard existing `## 3. Project-Specific Notes` section when combined with `+force`',
         '    +dry-run        print rendered `AGENTS.md` to stdout without writing to disk'
     ].join('\n')
 }
@@ -353,12 +291,10 @@ export function agent_init_format_banner() {
 export async function agent_init_run_cli(raw_argv= process.argv.slice(2)) {
     var parsed= agent_init_parse_argv(raw_argv)
     var ctx= agent_init_init_ctx(parsed)
-
     if (ctx.help || ctx.target_dir === null) {
         process.stdout.write(agent_init_format_banner() + '\n')
         return ctx.help ? 0 : 1
     }
-
     try {
         var res= await agent_init_stamp_project(ctx)
         if (ctx.json_out) {
@@ -370,8 +306,8 @@ export async function agent_init_run_cli(raw_argv= process.argv.slice(2)) {
             process.stdout.write(
                 '@stamp{project:' + res.project_name +
                 ', mode:' + res.effective_mode +
-                ', origin_host:' + res.is_origin_host +
-                ', lib_root:' + res.lib_root + '}\n'
+                ', reason:' + res.mode_reason +
+                ', rc_loaded:' + res.rc_files.length + '}\n'
             )
         }
         return 0

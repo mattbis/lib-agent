@@ -44,4 +44,4 @@ Before proposing architecture, editing code, or running build commands in `lib-a
 ## 3. Verification & Downstream Stamping Tools
 
 - **Validate & Audit Specs:** `.\local\sh\agent-fastpass.cmd +validate` and `.\local\sh\agent-fastpass.cmd +audit` (POSIX: `./local/sh/agent-fastpass.sh`).
-- **Stamp `AGENTS.md` Into Another Project:** `.\local\sh\agent-init.cmd <target-project-dir>` (POSIX: `./local/sh/agent-init.sh <target-project-dir>`), rendered from [`res/template/AGENTS.md`](res/template/AGENTS.md) and demonstrated in [`res/demo/hello-polyglot/`](res/demo/hello-polyglot/README.md).
+- **Stamp `AGENTS.md` Into Another Project:** `.\local\sh\agent-init.cmd <target-project-dir>` (POSIX: `./local/sh/agent-init.sh <target-project-dir>`), rendered from [`res/template/AGENTS.md`](res/template/AGENTS.md), configured via untracked `.libagrc` ([`res/template/libagrc`](res/template/libagrc)), and demonstrated in [`res/demo/hello-polyglot/`](res/demo/hello-polyglot/README.md).

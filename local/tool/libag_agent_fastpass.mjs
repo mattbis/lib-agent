@@ -519,6 +519,9 @@ export async function fastpass_audit_repo(ctx) {
             if (!sh_src.includes(FASTPASS_DEFAULTS.spdx_tag)) {
                 violations.push(rel + ': !01.LIC script missing `' + FASTPASS_DEFAULTS.spdx_tag + '` header')
             }
+            if (rel.endsWith('.sh') && sh_src.includes('\r\n')) {
+                violations.push(rel + ': !05.TOP `.sh` script contains CRLF (`\\r\\n`) — LF required for POSIX shebang')
+            }
         }
         f_idx= f_idx + 1
     }

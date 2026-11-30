@@ -8,16 +8,16 @@ This miniature reference project demonstrates the `lib-agent` channel layout (`s
 
 ---
 
-## 1. Stamping `AGENTS.md` (Local vs. 3rd-Party Usage)
+## 1. Stamping `AGENTS.md` (`.libagrc` Local vs. 3rd-Party Usage)
 
-- **On `TREE` or `SHRUB` (origin machine — auto-detects local checkout + canonical GitHub fallback):**
-    - Windows: `.\local\sh\agent-init.cmd res\demo\hello-polyglot +force`
-    - Git Bash / POSIX: `./local/sh/agent-init.sh /i/lib/usr/lib-agent/res/demo/hello-polyglot +force`
-- **On any 3rd-party machine (or forcing public-only canonical GitHub URLs):**
+- **Local developer machine (configured via untracked `~/.libagrc` or `<lib-agent>/.libagrc` from [`../../template/libagrc`](../../template/libagrc)):**
+    - Windows: `.\local\sh\agent-init.cmd D:\work\your-project`
+    - Git Bash / POSIX: `./local/sh/agent-init.sh /d/work/your-project`
+- **3rd-party machine (no `.libagrc` needed — defaults to canonical `https://github.com/mattbis/lib-agent` URLs):**
     - `./local/sh/agent-init.sh /path/to/your-project`
-    - Force public mode from `TREE` / `SHRUB`: `.\local\sh\agent-init.cmd res\demo\hello-polyglot +public +force`
-- **On a 3rd-party machine with a local `lib-agent` clone opting into offline local paths:**
-    - `./local/sh/agent-init.sh /path/to/your-project +local`
+    - Opt into a local `lib-agent` clone without `.libagrc`: `./local/sh/agent-init.sh /path/to/your-project +local`
+- **Force public-only GitHub URLs before publishing a repo (used for [`AGENTS.md`](AGENTS.md) here):**
+    - `.\local\sh\agent-init.cmd res\demo\hello-polyglot +public +force`
 
 ---
 

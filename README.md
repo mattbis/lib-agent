@@ -38,5 +38,5 @@
     - [`doc/prompts/self-critical-agent.md`](doc/prompts/self-critical-agent.md) — Anti-sycophancy & response self-critique protocol
 - **CLI Tools (`local/sh/` & `local/tool/`):**
     - **`agent-fastpass`:** Run `.\local\sh\agent-fastpass.cmd` (or `./local/sh/agent-fastpass.sh`) with `+validate`, `+audit`, or `+bundle`.
-    - **`agent-init`:** Run `.\local\sh\agent-init.cmd <target-project-dir>` (or `./local/sh/agent-init.sh <target-project-dir>`) to stamp [`res/template/AGENTS.md`](res/template/AGENTS.md) into any project (`TREE`/`SHRUB` local checkout + GitHub fallback, or canonical `https://github.com/mattbis/lib-agent` on 3rd-party machines).
+    - **`agent-init`:** Run `.\local\sh\agent-init.cmd <target-project-dir>` (or `./local/sh/agent-init.sh <target-project-dir>`) to stamp [`res/template/AGENTS.md`](res/template/AGENTS.md) into any project. Configure local checkout behavior via untracked `~/.libagrc` or `<lib-agent>/.libagrc` (see [`res/template/libagrc`](res/template/libagrc)).
     - **10-Language Reference Demo:** [`res/demo/hello-polyglot/README.md`](res/demo/hello-polyglot/README.md) (`src-{mjs,go,rs,cpp,zig,java,py3,cs,kt,c}.dev/`).

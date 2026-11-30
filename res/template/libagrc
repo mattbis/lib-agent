@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Matthew & Contributors — Free Software (GNU GPLv3)
+#
+# Copy to `~/.libagrc` (user-wide) or `<lib-agent>/.libagrc` (repo-local, gitignored)
+# to configure default `agent-init` reference resolution without hardcoding hostnames in git.
+#
+# Resolution order (later overrides earlier; CLI flags `+local` / `+public` / `+rc=` win):
+#   1. `~/.libagrc` (or `~/libagrc`)
+#   2. `<lib-agent>/.libagrc` (or `<lib-agent>/libagrc`)
+#   3. `$LIBAGRC` environment variable path
+
+# `auto` (use `origin_hosts`), `local` (always bind local checkout + GitHub fallback), or `public` (GitHub URL only)
+ref_mode= local
+
+# Optional comma-separated hostnames treated as local-checkout origins when `ref_mode= auto`
+# origin_hosts= workstation-a, workstation-b
+
+# Optional canonical upstream repository & branch overrides (for forks)
+repo_url= https://github.com/mattbis/lib-agent
+repo_branch= main

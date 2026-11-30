@@ -16,93 +16,131 @@ import {
     agent_init_to_gitbash_path,
     libag_AgentInit
 } from '../local/tool/libag_agent_init.mjs'
+import { rc_parse_text } from '../local/tool/libag_rc.mjs'
 
 // 3p
 // (none - zero external npm dependencies in Free Software core)
 
-test('origin host detection recognizes TREE and SHRUB case-insensitively', () => {
-    assert.equal(agent_init_is_origin_host('TREE'), true)
-    assert.equal(agent_init_is_origin_host('Tree'), true)
-    assert.equal(agent_init_is_origin_host('shrub.local'), true)
-    assert.equal(agent_init_is_origin_host('SHRUB'), true)
-    assert.equal(agent_init_is_origin_host('thirdparty-devbox'), false)
-    assert.equal(agent_init_is_origin_host(''), false)
+test('.libagrc parser and origin_hosts matching handle comments, quotes, and domain suffixes', () => {
+    var parsed= rc_parse_text([
+        '# comment line',
+        'ref_mode= auto # inline comment',
+        'origin_hosts= "box-one, box-two"',
+        'repo_url= https://github.com/example/lib-agent/'
+    ].join('\n'))
+
+    assert.equal(parsed.ref_mode, 'auto')
+    assert.equal(parsed.origin_hosts, 'box-one, box-two')
+    assert.equal(parsed.repo_url, 'https://github.com/example/lib-agent/')
+
+    var hosts= ['BOX-ONE', 'BOX-TWO']
+    assert.equal(agent_init_is_origin_host('box-one', hosts), true)
+    assert.equal(agent_init_is_origin_host('Box-Two.local', hosts), true)
+    assert.equal(agent_init_is_origin_host('other-laptop', hosts), false)
+    assert.equal(agent_init_is_origin_host('box-one', []), false)
 })
 
-test('cross-shell path normalization handles Windows drives, Git Bash, WSL, and POSIX', () => {
-    var win_drive= agent_init_normalize_input_path('x:/work/demo', 'win32', 'C:\\Users\\dev')
+test('cross-shell path normalization distinguishes mounted Git Bash drives from unmounted root paths', () => {
+    var mounted_fn= (drv) => drv === 'C' || drv === 'D'
+
+    var win_drive= agent_init_normalize_input_path('x:/work/demo', {
+        platform: 'win32',
+        home_dir: 'C:\\Users\\dev',
+        msystem: '',
+        drive_exists_fn: mounted_fn
+    })
     assert.equal(win_drive, 'X:\\work\\demo')
 
-    var git_bash= agent_init_normalize_input_path('/i/lib/usr/my-proj', 'win32', 'C:\\Users\\dev')
-    assert.equal(git_bash, 'I:\\lib\\usr\\my-proj')
+    var mounted_slash= agent_init_normalize_input_path('/d/repos/my-proj', {
+        platform: 'win32',
+        home_dir: 'C:\\Users\\dev',
+        msystem: '',
+        drive_exists_fn: mounted_fn
+    })
+    assert.equal(mounted_slash, 'D:\\repos\\my-proj')
 
-    var wsl_mount= agent_init_normalize_input_path('/mnt/d/repos/app', 'win32', 'C:\\Users\\dev')
+    var unmounted_outside_msys= agent_init_normalize_input_path('/z/folder', {
+        platform: 'win32',
+        home_dir: 'C:\\Users\\dev',
+        msystem: '',
+        drive_exists_fn: mounted_fn
+    })
+    assert.equal(unmounted_outside_msys.startsWith('Z:'), false)
+
+    var unmounted_inside_msys= agent_init_normalize_input_path('/z/folder', {
+        platform: 'win32',
+        home_dir: 'C:\\Users\\dev',
+        msystem: 'MINGW64',
+        drive_exists_fn: mounted_fn
+    })
+    assert.equal(unmounted_inside_msys, 'Z:\\folder')
+
+    var wsl_mount= agent_init_normalize_input_path('/mnt/d/repos/app', {
+        platform: 'win32',
+        home_dir: 'C:\\Users\\dev',
+        msystem: '',
+        drive_exists_fn: mounted_fn
+    })
     assert.equal(wsl_mount, 'D:\\repos\\app')
 
-    var bare_drive= agent_init_normalize_input_path('c:', 'win32', 'C:\\Users\\dev')
-    assert.equal(bare_drive, 'C:\\')
-
-    assert.equal(agent_init_to_gitbash_path('I:/lib/usr/lib-agent'), '/i/lib/usr/lib-agent')
+    assert.equal(agent_init_to_gitbash_path('D:/repos/lib-agent'), '/d/repos/lib-agent')
     assert.equal(agent_init_to_gitbash_path('/home/alice/lib-agent'), null)
 })
 
-test('stamping on TREE/SHRUB vs 3rd-party host writes expected reference blocks and preserves notes', async () => {
+test('stamping honors .libagrc precedence, +no-rc public default, and note preservation', async () => {
     var root_dir= fastpass_resolve_root()
     var scratch_base= path.join(root_dir, 'var', 'build', 'mjs', 'test-agent-init')
     await fs.rm(scratch_base, { recursive: true, force: true })
+    await fs.mkdir(scratch_base, { recursive: true })
 
-    var tree_proj= path.join(scratch_base, 'tree-app')
-    var stamper_tree= new libag_AgentInit({
+    var rc_path= path.join(scratch_base, 'custom.libagrc')
+    await fs.writeFile(rc_path, [
+        'ref_mode= auto',
+        'origin_hosts= workstation-alpha, workstation-beta'
+    ].join('\n') + '\n', 'utf8')
+
+    var local_proj= path.join(scratch_base, 'alpha-app')
+    var stamper_rc= new libag_AgentInit({
         lib_root: root_dir,
-        target_dir: tree_proj,
-        hostname: 'Tree',
+        target_dir: local_proj,
+        hostname: 'Workstation-Alpha.lan',
+        rc_file: rc_path,
+        no_rc: true,
         mkdir: true
     })
-    var res_tree= await stamper_tree.stamp()
-    assert.equal(res_tree.ok, true)
-    assert.equal(res_tree.is_origin_host, true)
-    assert.equal(res_tree.effective_mode, AGENT_INIT_REF_MODES.local)
-    assert.equal(res_tree.content.includes('/res/agent/current/rules-fastpass.agent.txt`'), true)
-    assert.equal(res_tree.content.includes('https://github.com/mattbis/lib-agent/blob/main/AGENTS.md'), true)
+    var res_rc= await stamper_rc.stamp()
+    assert.equal(res_rc.ok, true)
+    assert.equal(res_rc.matched_origin, true)
+    assert.equal(res_rc.effective_mode, AGENT_INIT_REF_MODES.local)
+    assert.equal(res_rc.content.includes('/res/agent/current/rules-fastpass.agent.txt`'), true)
 
-    var out_file= path.join(tree_proj, 'AGENTS.md')
+    var out_file= path.join(local_proj, 'AGENTS.md')
     var custom_note= '\n- Custom invariant: keep audio ring stride at 64 bytes.\n'
     await fs.appendFile(out_file, custom_note, 'utf8')
 
-    stamper_tree.ref_mode(AGENT_INIT_REF_MODES.public)
-    var stamper_public_refresh= new libag_AgentInit({
+    stamper_rc.ref_mode(AGENT_INIT_REF_MODES.public)
+    var stamper_pub= new libag_AgentInit({
         lib_root: root_dir,
-        target_dir: tree_proj,
-        hostname: 'SHRUB',
+        target_dir: local_proj,
+        rc_file: rc_path,
+        no_rc: true,
         ref_mode: AGENT_INIT_REF_MODES.public,
         force: true
     })
-    var res_pub= await stamper_public_refresh.stamp()
+    var res_pub= await stamper_pub.stamp()
     assert.equal(res_pub.effective_mode, AGENT_INIT_REF_MODES.public)
     assert.equal(res_pub.content.includes('Primary Local `lib-agent` Checkout'), false)
     assert.equal(res_pub.content.includes('Custom invariant: keep audio ring stride at 64 bytes.'), true)
 
-    var external_proj= path.join(scratch_base, 'external-user-app')
-    var stamper_ext= new libag_AgentInit({
+    var clean_proj= path.join(scratch_base, 'unconfigured-3p-app')
+    var stamper_default= new libag_AgentInit({
         lib_root: root_dir,
-        target_dir: external_proj,
-        hostname: 'alice-thinkpad',
+        target_dir: clean_proj,
+        hostname: 'any-random-host',
+        no_rc: true,
         mkdir: true
     })
-    var res_ext= await stamper_ext.stamp()
-    assert.equal(res_ext.is_origin_host, false)
-    assert.equal(res_ext.effective_mode, AGENT_INIT_REF_MODES.public)
-    assert.equal(res_ext.content.includes('Primary Local `lib-agent` Checkout'), false)
-    assert.equal(res_ext.content.includes('https://github.com/mattbis/lib-agent/blob/main/AGENTS.md'), true)
-
-    var stamper_ext_local= new libag_AgentInit({
-        lib_root: root_dir,
-        target_dir: external_proj,
-        hostname: 'alice-thinkpad',
-        ref_mode: AGENT_INIT_REF_MODES.local,
-        force: true
-    })
-    var res_ext_local= await stamper_ext_local.stamp()
-    assert.equal(res_ext_local.effective_mode, AGENT_INIT_REF_MODES.local)
-    assert.equal(res_ext_local.content.includes('explicit `+local` checkout'), true)
+    var res_default= await stamper_default.stamp()
+    assert.equal(res_default.effective_mode, AGENT_INIT_REF_MODES.public)
+    assert.equal(res_default.content.includes('https://github.com/mattbis/lib-agent/blob/main/AGENTS.md'), true)
 })

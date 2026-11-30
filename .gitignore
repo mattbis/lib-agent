@@ -6,8 +6,10 @@
 /var/dist/
 /var/release/
 
-# Local AI session state & ephemeral scratch
+# Local AI session state, machine rc config & ephemeral scratch
 /doc/.ai/
+/.libagrc
+/libagrc
 
 # Fallback guards against accidental tool defaults
 node_modules/

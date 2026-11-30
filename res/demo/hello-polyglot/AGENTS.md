@@ -2,7 +2,7 @@
 
 #### governed by: `lib-agent` ([`https://github.com/mattbis/lib-agent`](https://github.com/mattbis/lib-agent))
 #### canonical upstream `AGENTS.md`: [`https://github.com/mattbis/lib-agent/blob/main/AGENTS.md`](https://github.com/mattbis/lib-agent/blob/main/AGENTS.md)
-#### reference resolution mode: `local+upstream (origin host: TREE/SHRUB)`
+#### reference resolution mode: `upstream-canonical (https://github.com/mattbis/lib-agent)`
 #### project license mandate: GNU General Public License Version 3 (`GPL-3.0-or-later` — Free Software)
 
 ---
@@ -11,18 +11,14 @@
 
 This repository follows the multi-language architecture, coding style, artifact topology, and epistemic critique rules defined in **`lib-agent`**. Before proposing designs, writing code, or running build tools, load the `lib-agent` fast-pass specifications below:
 
-- **Primary Local `lib-agent` Checkout (`--offline` preferred — origin host (`TREE` / `SHRUB`)):** `I:/lib/usr/lib-agent` (Git Bash / MSYS2: `/i/lib/usr/lib-agent`)
-    - Committed Root `AGENTS.md`: `I:/lib/usr/lib-agent/AGENTS.md`
-    - Universal AI Fast-Pass (`.agent.txt`): `I:/lib/usr/lib-agent/res/agent/current/rules-fastpass.agent.txt`
-    - Universal Human Index: `I:/lib/usr/lib-agent/res/agent/current/rules-fastpass.md`
-    - Master Multi-Language Jump Table: `I:/lib/usr/lib-agent/doc/agent-jump-table.md`
-    - Epistemic Critique & Pre-Action Gate: `I:/lib/usr/lib-agent/doc/prompts/self-critical-agent.md`
-    - Per-Language Fast-Pass Specs: `I:/lib/usr/lib-agent/res/src-<lang>/rules-fastpass.agent.txt`
-    - Fast-Pass CLI Bundler & Auditor: `I:/lib/usr/lib-agent/local/sh/agent-fastpass.cmd` (POSIX: `I:/lib/usr/lib-agent/local/sh/agent-fastpass.sh`)
-- **Canonical Upstream Repository (fallback off-machine / 3rd-party clones):** [`https://github.com/mattbis/lib-agent`](https://github.com/mattbis/lib-agent)
+- **Canonical Upstream `lib-agent` Repository:** [`https://github.com/mattbis/lib-agent`](https://github.com/mattbis/lib-agent)
     - Canonical Committed `AGENTS.md`: [`https://github.com/mattbis/lib-agent/blob/main/AGENTS.md`](https://github.com/mattbis/lib-agent/blob/main/AGENTS.md)
     - Universal AI Fast-Pass (`.agent.txt`): [`https://github.com/mattbis/lib-agent/blob/main/res/agent/current/rules-fastpass.agent.txt`](https://github.com/mattbis/lib-agent/blob/main/res/agent/current/rules-fastpass.agent.txt)
-    - Master Jump Table: [`https://github.com/mattbis/lib-agent/blob/main/doc/agent-jump-table.md`](https://github.com/mattbis/lib-agent/blob/main/doc/agent-jump-table.md)
+    - Universal Human Index: [`https://github.com/mattbis/lib-agent/blob/main/res/agent/current/rules-fastpass.md`](https://github.com/mattbis/lib-agent/blob/main/res/agent/current/rules-fastpass.md)
+    - Master Multi-Language Jump Table: [`https://github.com/mattbis/lib-agent/blob/main/doc/agent-jump-table.md`](https://github.com/mattbis/lib-agent/blob/main/doc/agent-jump-table.md)
+    - Epistemic Critique & Pre-Action Gate: [`https://github.com/mattbis/lib-agent/blob/main/doc/prompts/self-critical-agent.md`](https://github.com/mattbis/lib-agent/blob/main/doc/prompts/self-critical-agent.md)
+    - Per-Language Fast-Pass Specs (`src-{mjs,go,rs,cpp,zig,java,py3,cs,kt,c}`): [`https://github.com/mattbis/lib-agent/tree/main/res`](https://github.com/mattbis/lib-agent/tree/main/res)
+- **Local Offline Checkout (optional):** Configure `~/.libagrc` (`ref_mode= local` — template at [`res/template/libagrc`](https://github.com/mattbis/lib-agent/blob/main/res/template/libagrc)) or pass `+local` when running `agent-init`.
 
 ---
 
