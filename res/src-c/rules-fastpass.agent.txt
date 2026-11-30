@@ -1,0 +1,19 @@
+#!/usr/bin/env agent-fastpass
+#:: LIBAG_C_SPEC v3.0 :: SRC_C_FASTPASS [TOK_OPT=MAX | FMT=AGENT_DSL]
+@meta{proj:lib-agent, lang:c, std:c11_c17, channels:src-c|src-c.dev|src-c.main|src-c.testing, ns:libag_, lic:GPL-3.0-or-later, build_out:var/build/c}
+@refs{human:res/src-c/rules-fastpass.md, lic_spec:res/agent/current/01-license-freesoftware.agent.txt, suggested:doc/suggested/c-style.md, jump:doc/agent-jump-table.md}
+
+#:: JUMP_VECTOR [id | slot | agent_spec | human_spec | target_doc]
+01 | LIC  | res/agent/current/01-license-freesoftware.agent.txt | res/agent/current/01-license-freesoftware.md | LICENSE
+02 | ETH  | res/agent/current/02-architecture-ethos.agent.txt   | res/agent/current/02-architecture-ethos.md   | doc/TODO.md
+03 | TOP  | res/agent/current/03-topology-var.agent.txt         | res/agent/current/03-topology-var.md         | doc/agent-jump-table.md
+19 | C    | res/src-c/rules-fastpass.agent.txt                  | res/src-c/rules-fastpass.md                  | doc/suggested/c-style.md
+
+#:: KERNEL_AXIOMS [SRC_C_CONSTRAINTS — VIOLATION == HALT]
+!01.LIC :: spdx_hdr == `// SPDX-License-Identifier: GPL-3.0-or-later` && release == ALWAYS(GNU_GPL_v3)
+!02.SUB :: std == ISO_C11_C17 && flags == `-std=c11 -Wall -Wextra -Werror -Wpedantic -Wstrict-prototypes -Wmissing-prototypes -Wconversion -Wvla -fno-common -fno-strict-aliasing`
+!03.MEM :: alloc == caller_slice_or_explicit_arena && !hidden_malloc && !vla && !alloca && bounds == EXPLICIT_PTR_LEN(`!strcpy|!sprintf|!gets|!atoi`)
+!04.ERR :: cleanup == KERNEL_GOTO_LADDER(`goto err_*` / `goto out`) && status == EXPLICIT_ENUM_RET(`0 == LIBAG_OK`) && !pointer_typedefs
+!05.DEP :: includes == [// 1p (`<stdint.h>`, `<stddef.h>`), // 2p (`"libag_*.h"`), // 3p (static `src-c.dev/3p/`)]
+!06.SYN :: indent == 4_SP(!tabs) && files == `libag_<topic>.{h,c}` && pub_syms == `libag_<topic>_<action>` && zero_arg_fn == `(void)`
+!07.OUT :: build_tree == `var/build/c/` && dist == `var/dist/` && release == `var/release/`

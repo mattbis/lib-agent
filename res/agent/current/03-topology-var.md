@@ -22,6 +22,7 @@ Never dump source files into a generic `src/` folder. Every language is isolated
 | **Python 3** | `src-py3` | `src-py3.dev/` | `src-py3.main/` | `src-py3.testing/` | Strictly bounded glue scripts & automation (never giant monoliths). |
 | **C# / .NET** | `src-cs` | `src-cs.dev/` | `src-cs.main/` | `src-cs.testing/` | Modern .NET 8/9+ & NativeAOT, `Span<T>`, tooling, financial & services. |
 | **Kotlin** | `src-kt` | `src-kt.dev/` | `src-kt.main/` | `src-kt.testing/` | Kotlin 2.x K2 (JVM, Native & KMP), `@JvmInline value class`, coroutines & `src-java` interop. |
+| **C** | `src-c` | `src-c.dev/` | `src-c.main/` | `src-c.testing/` | ISO C11/C17 ABI headers & FFI shims (`CLAP`, `N-API`, `cgo`), minimal forever-code primitives. |
 
 ---
 
@@ -40,7 +41,8 @@ var/
 │   ├── java/                        # Javac/Gradle/Maven classes & jars (`var/build/java`)
 │   ├── py3/                         # Python bytecode/wheels (`PYTHONPYCACHEPREFIX=var/build/py3`)
 │   ├── cs/                          # .NET / MSBuild bin & obj outputs (`var/build/cs`)
-│   └── kt/                          # Kotlin / K2 classes, jars & KLIBs (`var/build/kt`)
+│   ├── kt/                          # Kotlin / K2 classes, jars & KLIBs (`var/build/kt`)
+│   └── c/                           # C11/C17 objects, static archives & CMake/Ninja outputs (`var/build/c`)
 ├── dist/                            # Distribution packages formatted for package managers (.deb, .rpm, .tar.zst, wheels)
 └── release/                         # Cryptographically signed release artifacts & checksum manifests
 ```
@@ -74,7 +76,8 @@ lib-agent/
 │   ├── src-java/                    # Java coding rules & fast-pass specs
 │   ├── src-py3/                     # Python 3 coding rules & fast-pass specs
 │   ├── src-cs/                      # C# / .NET coding rules & fast-pass specs
-│   └── src-kt/                      # Kotlin coding rules & fast-pass specs
+│   ├── src-kt/                      # Kotlin coding rules & fast-pass specs
+│   └── src-c/                       # C coding rules & fast-pass specs
 └── doc/
     ├── agent-jump-table.md          # Master concern & multi-language jump table
     ├── TODO.md                      # Architectural roadmap & language notes

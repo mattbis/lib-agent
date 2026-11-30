@@ -23,3 +23,10 @@ bin/
 obj/
 CMakeFiles/
 CMakeCache.txt
+compile_commands.json
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
