@@ -1,6 +1,7 @@
 # `lib-agent`
 
 #### license: GNU General Public License Version 3 ([`LICENSE`](LICENSE) — Free Software)
+#### canonical agent entry point: [`AGENTS.md`](AGENTS.md)
 #### master jump table: [`doc/agent-jump-table.md`](doc/agent-jump-table.md)
 #### universal fast-pass (AI `.agent.txt`): [`res/agent/current/rules-fastpass.agent.txt`](res/agent/current/rules-fastpass.agent.txt)
 #### universal human index: [`res/agent/current/rules-fastpass.md`](res/agent/current/rules-fastpass.md)
@@ -35,5 +36,7 @@
 - **Agent Behavioral Prompts (`doc/prompts/`):**
     - [`doc/prompts/README.md`](doc/prompts/README.md) — Epistemic & behavioral prompt index
     - [`doc/prompts/self-critical-agent.md`](doc/prompts/self-critical-agent.md) — Anti-sycophancy & response self-critique protocol
-- **Fast-Pass CLI Tool (`agent-fastpass`):**
-    - Run `.\local\sh\agent-fastpass.cmd` (or `./local/sh/agent-fastpass.sh`) with `+validate`, `+audit`, or `+bundle`.
+- **CLI Tools (`local/sh/` & `local/tool/`):**
+    - **`agent-fastpass`:** Run `.\local\sh\agent-fastpass.cmd` (or `./local/sh/agent-fastpass.sh`) with `+validate`, `+audit`, or `+bundle`.
+    - **`agent-init`:** Run `.\local\sh\agent-init.cmd <target-project-dir>` (or `./local/sh/agent-init.sh <target-project-dir>`) to stamp [`res/template/AGENTS.md`](res/template/AGENTS.md) into any project (`TREE`/`SHRUB` local checkout + GitHub fallback, or canonical `https://github.com/mattbis/lib-agent` on 3rd-party machines).
+    - **10-Language Reference Demo:** [`res/demo/hello-polyglot/README.md`](res/demo/hello-polyglot/README.md) (`src-{mjs,go,rs,cpp,zig,java,py3,cs,kt,c}.dev/`).
