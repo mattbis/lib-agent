@@ -80,7 +80,7 @@ export function agent_init_build_reference_block(lib_root_abs, effective_mode, r
         '    - Universal Human Index: [`' + blob + '/res/agent/current/rules-fastpass.md`](' + blob + '/res/agent/current/rules-fastpass.md)',
         '    - Master Multi-Language Jump Table: [`' + blob + '/doc/agent-jump-table.md`](' + blob + '/doc/agent-jump-table.md)',
         '    - Epistemic Critique & Pre-Action Gate: [`' + blob + '/doc/prompts/self-critical-agent.md`](' + blob + '/doc/prompts/self-critical-agent.md)',
-        '    - Per-Language Fast-Pass Specs (`src-{mjs,go,rs,cpp,zig,java,py3,cs,kt,c}`): [`' + dir_url + '/res`](' + dir_url + '/res)',
+        '    - Per-Language Fast-Pass Specs (`src-{mjs,go,rs,cpp,zig,java,py3,cs,kt,c,cmajor}`): [`' + dir_url + '/res`](' + dir_url + '/res)',
         '- **Local Offline Checkout (optional):** Configure `~/.libagrc` (`ref_mode= local` — template at [`res/template/libagrc`](' + blob + '/res/template/libagrc)) or pass `+local` when running `agent-init`.'
     ].join('\n')
 }

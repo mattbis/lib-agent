@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) Matthew & Contributors — Free Software (GNU GPLv3)
+
+// 1p
+// (Cmajor built-in std::* / processor intrinsics)
+
+// 2p
+// (standalone hello-polyglot demo module; reuse mattbis/lib-cmajor in I:\pj\cmajor)
+
+// 3p
+// (none - zero external dependencies)
+
+processor LibagHello [[ main ]]
+{
+    output stream float<2> out;
+
+    input event float gainDb [[ name: "Gain", min: -60.0f, max: 0.0f, init: -12.0f, step: 0.5f, unit: "dB" ]];
+
+    float linearGain = 0.25118864f;
+    float64 phase = 0.0;
+    float64 phaseInc = 0.0;
+
+    void init()
+    {
+        phaseInc = 440.0 * processor.period;
+    }
+
+    event gainDb (float v)
+    {
+        let clamped = clamp (v, -60.0f, 0.0f);
+        linearGain = clamped <= -59.9f ? 0.0f : pow (10.0f, clamped * 0.05f);
+    }
+
+    void main()
+    {
+        loop
+        {
+            // Zero transcendentals in hot loop: trivial bipolar pulse via float64 phase
+            let sample = (phase < 0.5 ? 1.0f : -1.0f) * linearGain;
+            out <- float<2> (sample, sample);
+            phase += phaseInc;
+            if (phase >= 1.0)
+                phase -= 1.0;
+            advance();
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "CmajorVersion": 1,
+    "ID": "org.gnu.lib_agent.hello_polyglot",
+    "version": "1.0.0",
+    "name": "LibagHello",
+    "description": "hello-polyglot Cmajor DSP demonstration (GPL-3.0-or-later)",
+    "category": "synth",
+    "manufacturer": "Matthew & Contributors",
+    "isInstrument": true,
+    "source": [
+        "libag_hello.cmajor"
+    ]
+}

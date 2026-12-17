@@ -5,6 +5,7 @@
 #### universal agnostic index: [`res/agent/current/rules-fastpass.md`](../agent/current/rules-fastpass.md)
 #### universal license spec: [`res/agent/current/01-license-freesoftware.md`](../agent/current/01-license-freesoftware.md)
 #### jump table doc: [`doc/agent-jump-table.md`](../../doc/agent-jump-table.md)
+#### `mattbis` library: [`mattbis/lib-mjs`](https://github.com/mattbis/lib-mjs) (local: `I:\lib\usr\lib-mjs`)
 #### license: GNU General Public License Version 3 (`GPLv3` — Free Software)
 
 This document is the human-readable index and jump table for JavaScript / ECMAScript Modules (`src-mjs`, `src-mjs.dev`, `src-mjs.main`, `src-mjs.testing`, namespace prefix `libag_`), paired with [`rules-fastpass.agent.txt`](rules-fastpass.agent.txt). All MJS rules are modularized by concern inside `res/src-mjs/` as paired `.md` (human) and `.agent.txt` (compressed AI fast-pass DSL) specifications.

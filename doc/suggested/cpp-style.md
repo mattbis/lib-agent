@@ -3,6 +3,7 @@
 #### status: suggested language rules (`src-cpp`, `src-cpp.dev`, `src-cpp.main`, `src-cpp.testing`)
 #### fast-pass spec: [`res/src-cpp/rules-fastpass.md`](../../res/src-cpp/rules-fastpass.md) | [`res/src-cpp/rules-fastpass.agent.txt`](../../res/src-cpp/rules-fastpass.agent.txt)
 #### universal license: [`res/agent/current/01-license-freesoftware.md`](../../res/agent/current/01-license-freesoftware.md) (`GPLv3`)
+#### `mattbis` library: [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) — use for `I:\` CLAP templates and C++ code where it helps (`FastMath.h`, `FastRealFft.h`).
 
 ---
 

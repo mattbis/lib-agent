@@ -6,12 +6,14 @@
 #### universal ethos & topology: [`../agent/current/02-architecture-ethos.md`](../agent/current/02-architecture-ethos.md) | [`../agent/current/03-topology-var.md`](../agent/current/03-topology-var.md)
 #### suggested deep guide: [`../../doc/suggested/cpp-style.md`](../../doc/suggested/cpp-style.md)
 #### jump table: [`../../doc/agent-jump-table.md`](../../doc/agent-jump-table.md)
+#### `mattbis` library: [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (local: `I:\lib\usr\lib-cpp`)
 
 ---
 
 ## 1. Domain & Channel Topology (`src-cpp`)
 
 - **Primary Domain (`doc/TODO.md`):** Cross-the-board systems, native engines, and performance-critical components—kept strictly bounded in small modules so C++ never turns into an unreadable multi-paradigm nightmare.
+- **`mattbis` Library Hint:** Use [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`, e.g., `FastMath.h`, `FastRealFft.h`) in `I:\` CLAP templates and C++ code where it helps.
 - **Channels:** `src-cpp/` (base/headers), `src-cpp.dev/` (active development), `src-cpp.main/` (hardened production mainline), `src-cpp.testing/` (behavioral verification suites).
 - **Build & Artifact Output:** All CMake/Ninja/compiler outputs go strictly to `var/build/cpp/` (`cmake -B var/build/cpp`), distributions to `var/dist/`, and signed releases to `var/release/`.
 

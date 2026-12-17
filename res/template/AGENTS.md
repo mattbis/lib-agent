@@ -37,6 +37,12 @@ This repository follows the multi-language architecture, coding style, artifact 
         - **C# / .NET (`src-cs`):** `dotnet build --artifacts-path var/build/cs` (`Nullable=enable`, `ImplicitUsings=disable`, NativeAOT-ready)
         - **Kotlin (`src-kt`):** `kotlinc ... -d var/build/kt/` (Kotlin 2.x K2, `@JvmInline value class`, zero `!!` or DSL bloat)
         - **C (`src-c`):** `cc -std=c11 -Wall -Wextra -Werror -Wstrict-prototypes -Wvla ... -o var/build/c/<bin>` (4-space indent, `(ptr, len)` slices, `goto err_*`)
+        - **Cmajor (`src-cmajor`):** `cmaj generate --target=clap --output=var/build/cmajor/ ...` / `cmaj render --output=var/build/cmajor/ ...` (zero hot-loop transcendentals, `float64` phase, `& (N - 1)` power-of-2 ring buffers)
+    - **`mattbis` Language Libraries (`I:\lib\usr\lib-<lang>`):** Reuse existing libraries before duplicating primitives:
+        - **MJS:** [`mattbis/lib-mjs`](https://github.com/mattbis/lib-mjs) (`I:\lib\usr\lib-mjs`)
+        - **C++:** [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) — use for `I:\` CLAP templates and C++ code where it helps
+        - **Cmajor:** [`mattbis/lib-cmajor`](https://github.com/mattbis/lib-cmajor) (`I:\lib\usr\lib-cmajor`) — use for `I:\pj\cmajor` and Cmajor DSP/CLAP projects
+        - **Go, Rust, Zig, Java, Python 3, C#, Kotlin, C:** `lib-<lang>` does not exist yet.
 4. **`!04.SYN` — Repository Markdown & Script Discipline:**
     - Use relative Markdown links for intra-repo files (never `file://` links). Wrapper scripts under `local/sh/` must have explicit `.sh` and `.cmd` extensions.
 5. **`!05.CRT` — Self-Critical Engineering Stance (Anti-Sycophancy):**

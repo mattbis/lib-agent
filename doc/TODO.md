@@ -31,6 +31,9 @@ Here are some rough guidelines on how these fit into my projects, both completed
 - C (ISO C11/C17)
     - universal C ABI headers & FFI shims (`CLAP`, `N-API`, `cgo`, `JNI`, `extern "C"`), minimal POSIX/system micro-libraries, and true decades-long forever-code (Google 4-space hygiene + Linux Kernel `goto err_*` cleanup & `.rodata` ops tables + explicit `(ptr, len)` bounds)
     - `src-c`  `src-c.dev` `src-c.main`
+- Cmajor
+    - deterministic real-time audio DSP, synths, effects, and standalone `.clap` plugin builds (`cmaj`), reusing [`mattbis/lib-cmajor`](https://github.com/mattbis/lib-cmajor) (`I:\lib\usr\lib-cmajor`) for `I:\pj\cmajor` and [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) where `I:\` CLAP templates and C++ wrapper code benefit
+    - `src-cmajor`  `src-cmajor.dev` `src-cmajor.main`
 
 For each language, we need to have solid rules for style... I like all code to be consistent and not a BULL OF MUD. Therefore the first task is to generalise the repo structure and to separate things into agnostic and common across programming.
 

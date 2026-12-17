@@ -1,0 +1,19 @@
+#!/usr/bin/env agent-fastpass
+#:: LIBAG_CMAJOR_SPEC v3.0 :: SRC_CMAJOR_FASTPASS [TOK_OPT=MAX | FMT=AGENT_DSL]
+@meta{proj:lib-agent, lang:cmajor, std:cmajor_1_0, channels:src-cmajor|src-cmajor.dev|src-cmajor.main|src-cmajor.testing, ns:libag_, lic:GPL-3.0-or-later, build_out:var/build/cmajor}
+@refs{human:res/src-cmajor/rules-fastpass.md, lic_spec:res/agent/current/01-license-freesoftware.agent.txt, suggested:doc/suggested/cmajor-style.md, jump:doc/agent-jump-table.md, lib_repo:https://github.com/mattbis/lib-cmajor}
+
+#:: JUMP_VECTOR [id | slot | agent_spec | human_spec | target_doc]
+01 | LIC    | res/agent/current/01-license-freesoftware.agent.txt | res/agent/current/01-license-freesoftware.md | LICENSE
+02 | ETH    | res/agent/current/02-architecture-ethos.agent.txt   | res/agent/current/02-architecture-ethos.md   | doc/TODO.md
+03 | TOP    | res/agent/current/03-topology-var.agent.txt         | res/agent/current/03-topology-var.md         | doc/agent-jump-table.md
+20 | CMAJOR | res/src-cmajor/rules-fastpass.agent.txt             | res/src-cmajor/rules-fastpass.md             | doc/suggested/cmajor-style.md
+
+#:: KERNEL_AXIOMS [SRC_CMAJOR_CONSTRAINTS — VIOLATION == HALT]
+!01.LIC :: spdx_hdr == `// SPDX-License-Identifier: GPL-3.0-or-later` && release == ALWAYS(GNU_GPL_v3)
+!02.DSP :: hot_loop == ZERO_TRANSCENDENTALS(`!pow|!exp|!sin|!cos|!tan|!tanh|!log|!sqrt` in `loop{}`) && phase == float64 && delay_idx == pow2_bitmask(`& (N-1)`|`wrap<N>`, `!%`)
+!03.SR  :: sample_rate == AGNOSTIC(`processor.frequency`/`processor.period`) && delay_bufs >= 96kHz_192kHz && idle_sleep == TRUE(`env <= 1e-6f`)
+!04.ABI :: top_node == `[[ main ]]` && audio == stereo_`float<2>` && params == `[[ name, min, max, init, step, unit ]]` && !struct_method(`init|advance`) && !default_fn_args
+!05.DEP :: tiers == [// 1p (`std::*`), // 2p (`lib-cmajor` / `// @lib:`), // 3p (static `src-cmajor.dev/3p/`)] && lib_hint == (`lib-cmajor` -> `I:\pj\cmajor`, `lib-cpp` -> `I:\` CLAP/C++)
+!06.SYN :: indent == 4_SP(!tabs) && file_cap < 400_LOC && verify == `cmaj play --dry-run` + `cmaj render` (`-O3` & `-O4`)
+!07.OUT :: build_out == `var/build/cmajor/` && dist == `var/dist/` && release == `var/release/`
