@@ -15,6 +15,8 @@ cs      | src-cs   | src-cs.dev   | src-cs.main   | src-cs.testing   | modern .N
 kt      | src-kt   | src-kt.dev   | src-kt.main   | src-kt.testing   | Kotlin 2.x K2 JVM/Native/KMP, @JvmInline value class, coroutines
 c       | src-c      | src-c.dev      | src-c.main      | src-c.testing      | ISO C11/C17 ABI headers, FFI shims (`CLAP`/`N-API`), forever-code primitives
 cmajor  | src-cmajor | src-cmajor.dev | src-cmajor.main | src-cmajor.testing | deterministic real-time DSP, synths, FX & `.clap` plugins (`cmaj`)
+cjs     | src-cjs    | src-cjs.dev    | src-cjs.main    | src-cjs.testing    | Node CommonJS hosts (`require`/`module.exports=`), shares MJS style
+sh      | src-sh     | src-sh.dev     | src-sh.main     | src-sh.testing     | bounded *nix shell wrappers & orchestration (`sh`/`bash` strict mode)
 
 [AXIOM::VAR_OUTPUT_DISCIPLINE]
 !no_root_splatter :: FORBID scattered `target/`, `build/`, `dist/`, `__pycache__/`, `.gradle/`, `.kotlin/`, `zig-cache/` in repo root or `src-*`

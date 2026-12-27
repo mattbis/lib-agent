@@ -24,6 +24,8 @@ Never dump source files into a generic `src/` folder. Every language is isolated
 | **Kotlin** | `src-kt` | `src-kt.dev/` | `src-kt.main/` | `src-kt.testing/` | Kotlin 2.x K2 (JVM, Native & KMP), `@JvmInline value class`, coroutines & `src-java` interop. |
 | **C** | `src-c` | `src-c.dev/` | `src-c.main/` | `src-c.testing/` | ISO C11/C17 ABI headers & FFI shims (`CLAP`, `N-API`, `cgo`), minimal forever-code primitives. |
 | **Cmajor** | `src-cmajor` | `src-cmajor.dev/` | `src-cmajor.main/` | `src-cmajor.testing/` | Deterministic real-time DSP, synths, FX & `.clap` plugins (`cmaj`). |
+| **CJS (Node CommonJS)** | `src-cjs` | `src-cjs.dev/` | `src-cjs.main/` | `src-cjs.testing/` | Node CommonJS hosts (`'use strict'`, `require`/`module.exports=`); shares `src-mjs` style. |
+| ***nix Shell (`sh` / `bash`)** | `src-sh` | `src-sh.dev/` | `src-sh.main/` | `src-sh.testing/` | Bounded *nix wrappers & orchestration (`set -euo pipefail` / `set -eu`, LF/`+x`, `shellcheck`/`shfmt`). |
 
 ---
 
@@ -44,7 +46,9 @@ var/
 │   ├── cs/                          # .NET / MSBuild bin & obj outputs (`var/build/cs`)
 │   ├── kt/                          # Kotlin / K2 classes, jars & KLIBs (`var/build/kt`)
 │   ├── c/                           # C11/C17 objects, static archives & CMake/Ninja outputs (`var/build/c`)
-│   └── cmajor/                      # Cmajor generated C++/.clap/WAV probe builds (`var/build/cmajor`)
+│   ├── cmajor/                      # Cmajor generated C++/.clap/WAV probe builds (`var/build/cmajor`)
+│   ├── cjs/                         # Bundled/staged CJS outputs (`var/build/cjs`)
+│   └── sh/                          # Shell test/scratch outputs (`var/build/sh`)
 ├── dist/                            # Distribution packages formatted for package managers (.deb, .rpm, .tar.zst, wheels)
 └── release/                         # Cryptographically signed release artifacts & checksum manifests
 ```
@@ -80,7 +84,9 @@ lib-agent/
 │   ├── src-cs/                      # C# / .NET coding rules & fast-pass specs
 │   ├── src-kt/                      # Kotlin coding rules & fast-pass specs
 │   ├── src-c/                       # C coding rules & fast-pass specs
-│   └── src-cmajor/                  # Cmajor coding rules & fast-pass specs
+│   ├── src-cmajor/                  # Cmajor coding rules & fast-pass specs
+│   ├── src-cjs/                     # Node CJS coding rules & fast-pass specs (mirrors src-mjs style)
+│   └── src-sh/                      # *nix shell (sh/bash) coding rules & fast-pass specs
 └── doc/
     ├── agent-jump-table.md          # Master concern & multi-language jump table
     ├── TODO.md                      # Architectural roadmap & language notes

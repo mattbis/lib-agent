@@ -28,6 +28,8 @@ Before proposing architecture, editing code, or running build commands in `lib-a
     - **Kotlin (`18`):** [`res/src-kt/rules-fastpass.agent.txt`](res/src-kt/rules-fastpass.agent.txt) | [`.md`](res/src-kt/rules-fastpass.md)
     - **C (`19`):** [`res/src-c/rules-fastpass.agent.txt`](res/src-c/rules-fastpass.agent.txt) | [`.md`](res/src-c/rules-fastpass.md)
     - **Cmajor (`20`):** [`res/src-cmajor/rules-fastpass.agent.txt`](res/src-cmajor/rules-fastpass.agent.txt) | [`.md`](res/src-cmajor/rules-fastpass.md)
+    - **CJS (`21`):** [`res/src-cjs/rules-fastpass.agent.txt`](res/src-cjs/rules-fastpass.agent.txt) | [`.md`](res/src-cjs/rules-fastpass.md)
+    - **SH (`22`):** [`res/src-sh/rules-fastpass.agent.txt`](res/src-sh/rules-fastpass.agent.txt) | [`.md`](res/src-sh/rules-fastpass.md)
 
 ---
 
@@ -40,8 +42,8 @@ Before proposing architecture, editing code, or running build commands in `lib-a
         - **MJS:** [`mattbis/lib-mjs`](https://github.com/mattbis/lib-mjs) (`I:\lib\usr\lib-mjs`)
         - **C++:** [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) — **use for `I:\` CLAP templates and C++ code where it helps**
         - **Cmajor:** [`mattbis/lib-cmajor`](https://github.com/mattbis/lib-cmajor) (`I:\lib\usr\lib-cmajor`) — **use for `I:\pj\cmajor` and Cmajor DSP/CLAP projects**
-        - **Go, Rust, Zig, Java, Python 3, C#, Kotlin, C:** `lib-<lang>` does not exist yet.
-4. **`!04.SYN` — Canonical Repository Hygiene:** In MJS (`src-mjs`), enforce asymmetric assignment (`var x= val`), zero semicolons, 4-space indentation, `libag_` file prefixes, `snake_case` topic-prefixed functions, and relative Markdown links (`file://` links are forbidden inside repo Markdown).
+        - **CJS, Go, Rust, Zig, Java, Python 3, C#, Kotlin, C, SH:** `lib-<lang>` does not exist yet (CJS shares `libag_` JS conventions with `lib-mjs` / `src-mjs`).
+4. **`!04.SYN` — Canonical Repository Hygiene:** In MJS (`src-mjs`) and CJS (`src-cjs`), enforce asymmetric assignment (`var x= val` / `const x= val`), zero semicolons, 4-space indentation, `libag_` file prefixes, `snake_case` topic-prefixed functions, and relative Markdown links (`file://` links are forbidden inside repo Markdown).
 5. **`!05.CRT` — Epistemic Critique & Anti-Sycophancy ([`doc/prompts/self-critical-agent.md`](doc/prompts/self-critical-agent.md)):**
     - Evaluate whether a requested change is actually a good idea before executing. Push back concisely on XY problems, unnecessary abstractions, or 20-line stdlib replacements.
     - Reject sycophantic filler and unverified claims; falsify your own first draft and expose concrete failure boundaries, unverified assumptions, and trade-offs.

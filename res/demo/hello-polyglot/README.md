@@ -1,10 +1,10 @@
-# `hello-polyglot`: 11-Language `lib-agent` Reference Demo (`res/demo/hello-polyglot/`)
+# `hello-polyglot`: 13-Language `lib-agent` Reference Demo (`res/demo/hello-polyglot/`)
 
 #### governed by: [`AGENTS.md`](AGENTS.md) (stamped from [`../../template/AGENTS.md`](../../template/AGENTS.md) via `agent-init`)
 #### root jump table: [`../../../doc/agent-jump-table.md`](../../../doc/agent-jump-table.md)
 #### license: GNU General Public License Version 3 ([`../../../LICENSE`](../../../LICENSE) — `GPL-3.0-or-later`)
 
-This miniature reference project demonstrates the `lib-agent` channel layout (`src-<lang>.dev/`), the three-header contract (`SPDX-License-Identifier: GPL-3.0-or-later` + `1p` / `2p` / `3p` import tiers), strict `var/build/` artifact routing, and downstream [`AGENTS.md`](AGENTS.md) stamping across all **11 languages**.
+This miniature reference project demonstrates the `lib-agent` channel layout (`src-<lang>.dev/`), the three-header contract (`SPDX-License-Identifier: GPL-3.0-or-later` + `1p` / `2p` / `3p` import tiers), strict `var/build/` artifact routing, and downstream [`AGENTS.md`](AGENTS.md) stamping across all **13 language channels**.
 
 ---
 
@@ -36,3 +36,5 @@ This miniature reference project demonstrates the `lib-agent` channel layout (`s
 | `18 / KT` | [`src-kt.dev/LibagHello.kt`](src-kt.dev/LibagHello.kt) | `kotlinc res/demo/hello-polyglot/src-kt.dev/LibagHello.kt -include-runtime -d var/build/demo/kt/libag_hello.jar && java -jar var/build/demo/kt/libag_hello.jar` |
 | `19 / C` | [`src-c.dev/libag_hello.c`](src-c.dev/libag_hello.c) | `gcc -std=c11 -Wall -Wextra -Werror -Wstrict-prototypes -Wvla res/demo/hello-polyglot/src-c.dev/libag_hello.c -o var/build/demo/c/libag_hello` |
 | `20 / CMAJOR` | [`src-cmajor.dev/libag_hello.cmajor`](src-cmajor.dev/libag_hello.cmajor) ([`.cmajorpatch`](src-cmajor.dev/libag_hello.cmajorpatch)) | `cmaj render -O4 --length=48000 --rate=48000 --output=var/build/demo/cmajor/libag_hello.wav res/demo/hello-polyglot/src-cmajor.dev/libag_hello.cmajorpatch` |
+| `21 / CJS` | [`src-cjs.dev/libag_hello.cjs`](src-cjs.dev/libag_hello.cjs) | `node res/demo/hello-polyglot/src-cjs.dev/libag_hello.cjs` |
+| `22 / SH` | [`src-sh.dev/libag_hello.sh`](src-sh.dev/libag_hello.sh) | `sh res/demo/hello-polyglot/src-sh.dev/libag_hello.sh` |

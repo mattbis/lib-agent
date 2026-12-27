@@ -368,17 +368,50 @@ export async function fastpass_walk_repo(dir_abs, root_abs, acc= []) {
     return acc
 }
 
-export function fastpass_audit_mjs_source(rel_path, content) {
+export function fastpass_audit_js_line(rel_path, raw_line, line_no, is_cjs= false) {
+    var violations= []
+    var trimmed= raw_line.trim()
+
+    if (raw_line.includes('\t')) {
+        violations.push(rel_path + ':' + line_no + ': !02.SYN tab character forbidden (use 4 spaces)')
+    }
+    if (trimmed.length === 0) {
+        return violations
+    }
+    if (trimmed.endsWith(';')) {
+        violations.push(rel_path + ':' + line_no + ': !02.SYN trailing semicolon forbidden')
+    }
+
+    var decl_match= /^\s*(?:export\s+)?(?:var|let|const)\s+(?:[A-Za-z0-9_$]+|\{[^}]+\}|\[[^\]]+\])\s+=/.test(raw_line)
+    if (decl_match) {
+        violations.push(rel_path + ':' + line_no + ': !02.SYN space before `=` in declaration (`lhs= rhs` required)')
+    }
+    var tight_rhs= /^\s*(?:export\s+)?(?:var|let|const)\s+(?:[A-Za-z0-9_$]+|\{[^}]+\}|\[[^\]]+\])=[^\s=]/.test(raw_line)
+    if (tight_rhs) {
+        violations.push(rel_path + ':' + line_no + ': !02.SYN missing space after `=` in declaration (`lhs= rhs` required)')
+    }
+    if (is_cjs && /^\s*module\.exports\s+=/.test(raw_line)) {
+        violations.push(rel_path + ':' + line_no + ': !02.SYN space before `=` in `module.exports=` (`lhs= rhs` required)')
+    }
+    if (is_cjs && /^\s*module\.exports=[^\s=]/.test(raw_line)) {
+        violations.push(rel_path + ':' + line_no + ': !02.SYN missing space after `=` in `module.exports=` (`lhs= rhs` required)')
+    }
+    return violations
+}
+
+export function fastpass_audit_js_source(rel_path, content, is_cjs= false) {
     var violations= []
     var lines= content.replace(/\r\n/g, '\n').split('\n')
     var base_name= path.basename(rel_path)
 
-    if (base_name !== 'eslint.config.mjs' && !base_name.startsWith('libag_') && !base_name.startsWith('libag-')) {
+    if (base_name !== 'eslint.config.mjs' && base_name !== 'eslint.config.cjs' && !base_name.startsWith('libag_') && !base_name.startsWith('libag-')) {
         violations.push(rel_path + ': !03.API file missing `libag_` prefix')
     }
-
     if (!content.includes(FASTPASS_DEFAULTS.spdx_tag)) {
         violations.push(rel_path + ': !01.LIC missing `' + FASTPASS_DEFAULTS.spdx_tag + '` header')
+    }
+    if (is_cjs && !/^\s*['"]use strict['"]\s*$/m.test(content)) {
+        violations.push(rel_path + ': !02.SYN CJS module missing mandatory `\'use strict\'` pragma')
     }
 
     var idx_1p= content.indexOf('// 1p')
@@ -393,12 +426,6 @@ export function fastpass_audit_mjs_source(rel_path, content) {
     while (l_idx < lines.length) {
         var raw_line= lines[l_idx]
         var trimmed= raw_line.trim()
-        var line_no= l_idx + 1
-
-        if (raw_line.includes('\t')) {
-            violations.push(rel_path + ':' + line_no + ': !02.SYN tab character forbidden (use 4 spaces)')
-        }
-
         if (trimmed.startsWith('/*')) {
             in_block_comment= true
         }
@@ -406,19 +433,10 @@ export function fastpass_audit_mjs_source(rel_path, content) {
         if (trimmed.endsWith('*/')) {
             in_block_comment= false
         }
-
-        if (!is_comment && trimmed.length > 0) {
-            if (trimmed.endsWith(';')) {
-                violations.push(rel_path + ':' + line_no + ': !02.SYN trailing semicolon forbidden')
-            }
-            var decl_match= /^\s*(?:export\s+)?(?:var|let|const)\s+[A-Za-z0-9_$]+\s+=/.test(raw_line)
-            if (decl_match) {
-                violations.push(rel_path + ':' + line_no + ': !02.SYN space before `=` in declaration (`lhs= rhs` required)')
-            }
-            var tight_rhs= /^\s*(?:export\s+)?(?:var|let|const)\s+[A-Za-z0-9_$]+=[^\s=]/.test(raw_line)
-            if (tight_rhs) {
-                violations.push(rel_path + ':' + line_no + ': !02.SYN missing space after `=` in declaration (`lhs= rhs` required)')
-            }
+        if (!is_comment) {
+            violations.push(...fastpass_audit_js_line(rel_path, raw_line, l_idx + 1, is_cjs))
+        } else if (raw_line.includes('\t')) {
+            violations.push(rel_path + ':' + (l_idx + 1) + ': !02.SYN tab character forbidden (use 4 spaces)')
         }
         l_idx= l_idx + 1
     }
@@ -426,11 +444,20 @@ export function fastpass_audit_mjs_source(rel_path, content) {
     return violations
 }
 
+export function fastpass_audit_mjs_source(rel_path, content) {
+    return fastpass_audit_js_source(rel_path, content, false)
+}
+
+export function fastpass_audit_cjs_source(rel_path, content) {
+    return fastpass_audit_js_source(rel_path, content, true)
+}
+
 export async function fastpass_audit_repo(ctx) {
     fastpass_invariant(ctx && typeof ctx === 'object', 'fastpass_audit_repo: valid ctx required')
     var violations= []
     var checked_counts= Object.create(null)
     checked_counts.mjs= 0
+    checked_counts.cjs= 0
     checked_counts.md= 0
     checked_counts.agent_txt= 0
     checked_counts.scripts= 0
@@ -455,12 +482,11 @@ export async function fastpass_audit_repo(ctx) {
         if (rel.endsWith('.mjs')) {
             checked_counts.mjs= checked_counts.mjs + 1
             var mjs_src= await fs.readFile(abs, 'utf8')
-            var mjs_errs= fastpass_audit_mjs_source(rel, mjs_src)
-            var m_idx= 0
-            while (m_idx < mjs_errs.length) {
-                violations.push(mjs_errs[m_idx])
-                m_idx= m_idx + 1
-            }
+            violations.push(...fastpass_audit_mjs_source(rel, mjs_src))
+        } else if (rel.endsWith('.cjs')) {
+            checked_counts.cjs= checked_counts.cjs + 1
+            var cjs_src= await fs.readFile(abs, 'utf8')
+            violations.push(...fastpass_audit_cjs_source(rel, cjs_src))
         } else if (rel.endsWith('.md')) {
             checked_counts.md= checked_counts.md + 1
             var md_src= await fs.readFile(abs, 'utf8')
@@ -574,6 +600,7 @@ export async function fastpass_run_cli(raw_argv= process.argv.slice(2)) {
             process.stdout.write('#:: LIBAG_AUDIT :: ' + status_tag + '\n')
             process.stdout.write(
                 '@checked{mjs:' + audit_res.checked.mjs +
+                ', cjs:' + audit_res.checked.cjs +
                 ', md:' + audit_res.checked.md +
                 ', agent_txt:' + audit_res.checked.agent_txt +
                 ', scripts:' + audit_res.checked.scripts + '}\n'

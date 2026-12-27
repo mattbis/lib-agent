@@ -34,6 +34,9 @@ Here are some rough guidelines on how these fit into my projects, both completed
 - Cmajor
     - deterministic real-time audio DSP, synths, effects, and standalone `.clap` plugin builds (`cmaj`), reusing [`mattbis/lib-cmajor`](https://github.com/mattbis/lib-cmajor) (`I:\lib\usr\lib-cmajor`) for `I:\pj\cmajor` and [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) where `I:\` CLAP templates and C++ wrapper code benefit
     - `src-cmajor`  `src-cmajor.dev` `src-cmajor.main`
+- Node CommonJS (CJS)
+    - Node-native synchronous `require()` / `module.exports=` hosts, original Node CLIs, Electron/N-API shims, and `"type": "commonjs"` tooling sharing the exact `libag_` JS style (`lhs= rhs`, 0 semi, 4-space indent, `1p/2p/3p`) with `src-mjs` (without duplicating `src-mjs` modules)
+    - `src-cjs`  `src-cjs.dev` `src-cjs.main`
 
 For each language, we need to have solid rules for style... I like all code to be consistent and not a BULL OF MUD. Therefore the first task is to generalise the repo structure and to separate things into agnostic and common across programming.
 

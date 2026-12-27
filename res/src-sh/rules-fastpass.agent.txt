@@ -1,0 +1,20 @@
+#!/usr/bin/env agent-fastpass
+#:: LIBAG_SH_SPEC v3.0 :: SRC_SH_FASTPASS [TOK_OPT=MAX | FMT=AGENT_DSL]
+@meta{proj:lib-agent, lang:sh, std:posix_sh|bash, channels:src-sh|src-sh.dev|src-sh.main|src-sh.testing, ns:libag_, lic:GPL-3.0-or-later, build_out:var/build/sh}
+@refs{human:res/src-sh/rules-fastpass.md, lic_spec:res/agent/current/01-license-freesoftware.agent.txt, suggested:doc/suggested/sh-style.md, jump:doc/agent-jump-table.md}
+
+#:: JUMP_VECTOR [id | slot | agent_spec | human_spec | target_doc]
+01 | LIC  | res/agent/current/01-license-freesoftware.agent.txt | res/agent/current/01-license-freesoftware.md | LICENSE
+02 | ETH  | res/agent/current/02-architecture-ethos.agent.txt   | res/agent/current/02-architecture-ethos.md   | doc/TODO.md
+03 | TOP  | res/agent/current/03-topology-var.agent.txt         | res/agent/current/03-topology-var.md         | doc/agent-jump-table.md
+22 | SH   | res/src-sh/rules-fastpass.agent.txt                 | res/src-sh/rules-fastpass.md                 | doc/suggested/sh-style.md
+
+#:: KERNEL_AXIOMS [SRC_SH_CONSTRAINTS — VIOLATION == HALT]
+!01.LIC :: spdx_hdr == `# SPDX-License-Identifier: GPL-3.0-or-later` && eol == LF_ONLY(!CRLF) && mode == `+x`
+!02.SCP :: role == BOUNDED_WRAPPER_AND_GLUE(<200_LOC, hard<400) && !complex_logic(promote_to_py3_go_mjs)
+!03.SHB :: shebang == `#!/usr/bin/env sh` (strict_posix, ZERO bashisms) || `#!/usr/bin/env bash` (explicit bash)
+!04.MOD :: bash_strict == `set -euo pipefail` && posix_strict == `set -eu` && !stray_set_x(!secrets) && !bare_set_plus_e(use_if_or_rc)
+!05.QOT :: quote_all == `"$var"` & `"$@"` && cmd_sub == `$(...)`(!backticks) && opt_end == `--` && stderr == `>&2` && printf_over_echo
+!06.DEP :: tiers == [# 1p (POSIX/coreutils), # 2p (source libag_*.sh), # 3p (static `src-sh.dev/3p/`)] && tool_gate == `shellcheck` + `shfmt` + `sh/bash -n`
+!07.SYN :: indent == 4_SP && files == `libag_<topic>.sh` && fns == `<topic>_<action_snake>` && consts == `UPPER_SNAKE_READONLY`
+!08.OUT :: artifacts == `var/build/sh/` && temp_cleanup == `trap cleanup EXIT INT TERM` (`mktemp -d`)
