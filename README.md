@@ -57,7 +57,7 @@ Each `lib-<lang>` directory under `I:\lib\usr\` matches a language channel. Agen
 | :--- | :--- | :--- | :--- |
 | **MJS (`src-mjs`)** | Exists | [`mattbis/lib-mjs`](https://github.com/mattbis/lib-mjs) (`I:\lib\usr\lib-mjs`) | Shared MJS primitives (alongside `lib-agent`). |
 | **Go (`src-go`)** | Not yet | — | `lib-go` does not exist yet. |
-| **Rust (`src-rs`)** | Not yet | — | `lib-rs` does not exist yet. |
+| **Rust (`src-rs`)** | Exists | [`mattbis/lib-rs`](https://github.com/mattbis/lib-rs) (`I:\lib\usr\lib-rs`) | Zero-dependency `1p` Rust primitives (RFC 8259 JSON parser/serializer, etc.). |
 | **C++ (`src-cpp`)** | Exists | [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) | Use for `I:\` CLAP templates and C++ code where it helps (`FastMath.h`, `FastRealFft.h`). |
 | **Zig (`src-zig`)** | Not yet | — | `lib-zig` does not exist yet. |
 | **Java (`src-java`)** | Not yet | — | `lib-java` does not exist yet. |

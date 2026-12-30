@@ -41,9 +41,10 @@ Before proposing architecture, editing code, or running build commands in `lib-a
 3. **`!03.TOP` — Language Channels & `var/` Artifact Isolation:** Place code in `src-<lang>.{dev,main,testing}/` (never a generic `src/` folder) and preserve intentional empty stub files in `.dev`. Route **all** compiler, cache, package, and release outputs to `var/build/<lang>`, `var/dist`, and `var/release` — never splatter `target/`, `build/`, `bin/`, `obj/`, `.zig-cache/`, or `__pycache__/` in source or root folders.
     - **`mattbis` Language Libraries (`I:\lib\usr\lib-<lang>`):** Use existing libraries where applicable:
         - **MJS:** [`mattbis/lib-mjs`](https://github.com/mattbis/lib-mjs) (`I:\lib\usr\lib-mjs`)
+        - **Rust:** [`mattbis/lib-rs`](https://github.com/mattbis/lib-rs) (`I:\lib\usr\lib-rs`) — zero-dependency `1p` primitives (RFC 8259 JSON, etc.)
         - **C++:** [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) — **use for `I:\` CLAP templates and C++ code where it helps**
         - **Cmajor:** [`mattbis/lib-cmajor`](https://github.com/mattbis/lib-cmajor) (`I:\lib\usr\lib-cmajor`) — **use for `I:\pj\cmajor` and Cmajor DSP/CLAP projects**
-        - **CJS, TypeScript, Go, Rust, Zig, Java, Python 3, C#, Kotlin, C, SH:** `lib-<lang>` does not exist yet (CJS and TypeScript share `libag_` JS conventions with `lib-mjs` / `src-mjs`).
+        - **CJS, TypeScript, Go, Zig, Java, Python 3, C#, Kotlin, C, SH:** `lib-<lang>` does not exist yet (CJS and TypeScript share `libag_` JS conventions with `lib-mjs` / `src-mjs`).
 4. **`!04.SYN` — Canonical Repository Hygiene:** In MJS (`src-mjs`), CJS (`src-cjs`), and TypeScript (`src-ts`), enforce asymmetric assignment (`var x= val` / `const x= val`), zero semicolons, 4-space indentation, `libag_` file prefixes, `snake_case` topic-prefixed functions, and relative Markdown links (`file://` links are forbidden inside repo Markdown).
 5. **`!05.CRT` — Epistemic Critique & Anti-Sycophancy ([`doc/prompts/self-critical-agent.md`](doc/prompts/self-critical-agent.md)):**
     - Evaluate whether a requested change is actually a good idea before executing. Push back concisely on XY problems, unnecessary abstractions, or 20-line stdlib replacements.

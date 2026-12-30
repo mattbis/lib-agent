@@ -33,7 +33,7 @@
 #:: LIBS::MATTBIS_I_LIB_USR [lang | exists | repo | local_path | hint]
 mjs    | YES | https://github.com/mattbis/lib-mjs    | I:\lib\usr\lib-mjs    | shared MJS helpers (with lib-agent)
 go     | NO  | -                                     | -                     | not yet
-rs     | NO  | -                                     | -                     | not yet
+rs     | YES | https://github.com/mattbis/lib-rs     | I:\lib\usr\lib-rs     | zero-dep 1p Rust primitives (RFC 8259 JSON, etc.)
 cpp    | YES | https://github.com/mattbis/lib-cpp    | I:\lib\usr\lib-cpp    | USE for I:\ CLAP templates & C++ code where it helps
 zig    | NO  | -                                     | -                     | not yet
 java   | NO  | -                                     | -                     | not yet

@@ -1,6 +1,7 @@
 # `lib-agent` (`src-rs`): Rust Coding Style, Rules & Fast-Pass Specification (`res/src-rs/rules-fastpass.md`)
 
 #### status: canonical Rust language fast-pass specification
+#### `mattbis` library: [`mattbis/lib-rs`](https://github.com/mattbis/lib-rs) (local: `I:\lib\usr\lib-rs`)
 #### fast-pass (AI agent `.agent.txt`): [`res/src-rs/rules-fastpass.agent.txt`](rules-fastpass.agent.txt)
 #### universal license (`01-license-freesoftware`): [`../agent/current/01-license-freesoftware.md`](../agent/current/01-license-freesoftware.md) | [`../agent/current/01-license-freesoftware.agent.txt`](../agent/current/01-license-freesoftware.agent.txt)
 #### universal ethos & topology: [`../agent/current/02-architecture-ethos.md`](../agent/current/02-architecture-ethos.md) | [`../agent/current/03-topology-var.md`](../agent/current/03-topology-var.md)
