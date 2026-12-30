@@ -8,7 +8,7 @@
 #### universal human index: [`res/agent/current/rules-fastpass.md`](res/agent/current/rules-fastpass.md)
 #### architectural roadmap: [`doc/TODO.md`](doc/TODO.md)
 
-`lib-agent` (namespace prefix `libag_`) is the canonical multi-language architecture, coding style, and fast-pass rule repository for Free Software (`GPLv3`) systems and libraries across **MJS (`src-mjs`)**, **CJS (`src-cjs`)**, **Go (`src-go`)**, **Rust (`src-rs`)**, **C++ (`src-cpp`)**, **Zig (`src-zig`)**, **Java (`src-java`)**, **Python 3 (`src-py3`)**, **C# / .NET (`src-cs`)**, **Kotlin (`src-kt`)**, **C (`src-c`)**, **Cmajor (`src-cmajor`)**, and ***nix Shell (`src-sh`)**.
+`lib-agent` (namespace prefix `libag_`) is the canonical multi-language architecture, coding style, and fast-pass rule repository for Free Software (`GPLv3`) systems and libraries across **MJS (`src-mjs`)**, **CJS (`src-cjs`)**, **TypeScript (`src-ts`)**, **Go (`src-go`)**, **Rust (`src-rs`)**, **C++ (`src-cpp`)**, **Zig (`src-zig`)**, **Java (`src-java`)**, **Python 3 (`src-py3`)**, **C# / .NET (`src-cs`)**, **Kotlin (`src-kt`)**, **C (`src-c`)**, **Cmajor (`src-cmajor`)**, and ***nix Shell (`src-sh`)**.
 
 ---
 
@@ -33,10 +33,11 @@
     - [`res/src-cmajor/rules-fastpass.md`](res/src-cmajor/rules-fastpass.md) ([`.agent.txt`](res/src-cmajor/rules-fastpass.agent.txt))
     - [`res/src-cjs/rules-fastpass.md`](res/src-cjs/rules-fastpass.md) ([`.agent.txt`](res/src-cjs/rules-fastpass.agent.txt))
     - [`res/src-sh/rules-fastpass.md`](res/src-sh/rules-fastpass.md) ([`.agent.txt`](res/src-sh/rules-fastpass.agent.txt))
+    - [`res/src-ts/rules-fastpass.md`](res/src-ts/rules-fastpass.md) ([`.agent.txt`](res/src-ts/rules-fastpass.agent.txt))
 - **Google-Inspired & Anti-LLM-Mess Guides (`doc/suggested/`):**
     - [`doc/suggested/README.md`](doc/suggested/README.md) — Overview & index
     - [`doc/suggested/llm-guardrails.md`](doc/suggested/llm-guardrails.md) — Guardrails for GPT, DeepSeek, and local LLMs before `underwyrt`
-    - [`doc/suggested/c-style.md`](doc/suggested/c-style.md) | [`cjs-style.md`](doc/suggested/cjs-style.md) | [`cpp-style.md`](doc/suggested/cpp-style.md) | [`rust-style.md`](doc/suggested/rust-style.md) | [`go-style.md`](doc/suggested/go-style.md) | [`zig-style.md`](doc/suggested/zig-style.md) | [`java-style.md`](doc/suggested/java-style.md) | [`py3-style.md`](doc/suggested/py3-style.md) | [`cs-style.md`](doc/suggested/cs-style.md) | [`kt-style.md`](doc/suggested/kt-style.md) | [`cmajor-style.md`](doc/suggested/cmajor-style.md) | [`sh-style.md`](doc/suggested/sh-style.md)
+    - [`doc/suggested/c-style.md`](doc/suggested/c-style.md) | [`cjs-style.md`](doc/suggested/cjs-style.md) | [`ts-style.md`](doc/suggested/ts-style.md) | [`cpp-style.md`](doc/suggested/cpp-style.md) | [`rust-style.md`](doc/suggested/rust-style.md) | [`go-style.md`](doc/suggested/go-style.md) | [`zig-style.md`](doc/suggested/zig-style.md) | [`java-style.md`](doc/suggested/java-style.md) | [`py3-style.md`](doc/suggested/py3-style.md) | [`cs-style.md`](doc/suggested/cs-style.md) | [`kt-style.md`](doc/suggested/kt-style.md) | [`cmajor-style.md`](doc/suggested/cmajor-style.md) | [`sh-style.md`](doc/suggested/sh-style.md)
 - **Agent Runtimes, Model Providers & Behavioral Prompts (`doc/`):**
     - [`doc/vendors.md`](doc/vendors.md) — Links to agent runtimes, model providers & `sh/` local helpers
     - [`doc/prompts/README.md`](doc/prompts/README.md) — Epistemic & behavioral prompt index
@@ -44,7 +45,7 @@
 - **CLI Tools (`local/sh/` & `local/tool/`):**
     - **`agent-fastpass`:** Run `.\local\sh\agent-fastpass.cmd` (or `./local/sh/agent-fastpass.sh`) with `+validate`, `+audit`, or `+bundle`.
     - **`agent-init`:** Run `.\local\sh\agent-init.cmd <target-project-dir>` (or `./local/sh/agent-init.sh <target-project-dir>`) to stamp [`res/template/AGENTS.md`](res/template/AGENTS.md) into any project. Configure local checkout behavior via untracked `~/.libagrc` or `<lib-agent>/.libagrc` (see [`res/template/libagrc`](res/template/libagrc)).
-    - **13-Language Reference Demo:** [`res/demo/hello-polyglot/README.md`](res/demo/hello-polyglot/README.md) (`src-{mjs,cjs,go,rs,cpp,zig,java,py3,cs,kt,c,cmajor,sh}.dev/`).
+    - **14-Language Reference Demo:** [`res/demo/hello-polyglot/README.md`](res/demo/hello-polyglot/README.md) (`src-{mjs,cjs,ts,go,rs,cpp,zig,java,py3,cs,kt,c,cmajor,sh}.dev/`).
 
 ---
 
@@ -67,3 +68,4 @@ Each `lib-<lang>` directory under `I:\lib\usr\` matches a language channel. Agen
 | **Cmajor (`src-cmajor`)** | Exists | [`mattbis/lib-cmajor`](https://github.com/mattbis/lib-cmajor) (`I:\lib\usr\lib-cmajor`) | Use for `I:\pj\cmajor` and Cmajor DSP/CLAP projects. |
 | **CJS (`src-cjs`)** | Shares `lib-mjs` style | — | Node CommonJS hosts (`require`/`module.exports`); shares `libag_` JS rules with `src-mjs`. |
 | ***nix Shell (`src-sh`)** | Not yet | — | `lib-sh` does not exist yet. |
+| **TypeScript (`src-ts`)** | Shares `lib-mjs` style | — | Erasable TypeScript (`node` native type stripping / `var/build/ts`); shares `libag_` JS rules with `src-mjs`. |

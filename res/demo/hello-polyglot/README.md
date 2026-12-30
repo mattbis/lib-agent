@@ -1,10 +1,10 @@
-# `hello-polyglot`: 13-Language `lib-agent` Reference Demo (`res/demo/hello-polyglot/`)
+# `hello-polyglot`: 14-Language `lib-agent` Reference Demo (`res/demo/hello-polyglot/`)
 
 #### governed by: [`AGENTS.md`](AGENTS.md) (stamped from [`../../template/AGENTS.md`](../../template/AGENTS.md) via `agent-init`)
 #### root jump table: [`../../../doc/agent-jump-table.md`](../../../doc/agent-jump-table.md)
 #### license: GNU General Public License Version 3 ([`../../../LICENSE`](../../../LICENSE) — `GPL-3.0-or-later`)
 
-This miniature reference project demonstrates the `lib-agent` channel layout (`src-<lang>.dev/`), the three-header contract (`SPDX-License-Identifier: GPL-3.0-or-later` + `1p` / `2p` / `3p` import tiers), strict `var/build/` artifact routing, and downstream [`AGENTS.md`](AGENTS.md) stamping across all **13 language channels**.
+This miniature reference project demonstrates the `lib-agent` channel layout (`src-<lang>.dev/`), the three-header contract (`SPDX-License-Identifier: GPL-3.0-or-later` + `1p` / `2p` / `3p` import tiers), strict `var/build/` artifact routing, and downstream [`AGENTS.md`](AGENTS.md) stamping across all **14 language channels**.
 
 ---
 
@@ -38,3 +38,4 @@ This miniature reference project demonstrates the `lib-agent` channel layout (`s
 | `20 / CMAJOR` | [`src-cmajor.dev/libag_hello.cmajor`](src-cmajor.dev/libag_hello.cmajor) ([`.cmajorpatch`](src-cmajor.dev/libag_hello.cmajorpatch)) | `cmaj render -O4 --length=48000 --rate=48000 --output=var/build/demo/cmajor/libag_hello.wav res/demo/hello-polyglot/src-cmajor.dev/libag_hello.cmajorpatch` |
 | `21 / CJS` | [`src-cjs.dev/libag_hello.cjs`](src-cjs.dev/libag_hello.cjs) | `node res/demo/hello-polyglot/src-cjs.dev/libag_hello.cjs` |
 | `22 / SH` | [`src-sh.dev/libag_hello.sh`](src-sh.dev/libag_hello.sh) | `sh res/demo/hello-polyglot/src-sh.dev/libag_hello.sh` |
+| `23 / TS` | [`src-ts.dev/libag_hello.ts`](src-ts.dev/libag_hello.ts) | `node res/demo/hello-polyglot/src-ts.dev/libag_hello.ts` |

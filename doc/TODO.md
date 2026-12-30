@@ -38,6 +38,10 @@ Here are some rough guidelines on how these fit into my projects, both completed
     - Node-native synchronous `require()` / `module.exports=` hosts, original Node CLIs, Electron/N-API shims, and `"type": "commonjs"` tooling sharing the exact `libag_` JS style (`lhs= rhs`, 0 semi, 4-space indent, `1p/2p/3p`) with `src-mjs` (without duplicating `src-mjs` modules)
     - `src-cjs`  `src-cjs.dev` `src-cjs.main`
 
+- TypeScript (TS)
+    - Erasable-syntax-first TypeScript (`.ts`/`.mts`/`.cts`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, zero `any` or type gymnastics) for zero-build Node execution and `.d.ts` contracts (`var/build/ts`), sharing `libag_` JS style with `src-mjs` without duplicating `src-mjs` modules
+    - `src-ts`  `src-ts.dev`  `src-ts.main`
+
 For each language, we need to have solid rules for style... I like all code to be consistent and not a BULL OF MUD. Therefore the first task is to generalise the repo structure and to separate things into agnostic and common across programming.
 
 2. general notes about projects:-

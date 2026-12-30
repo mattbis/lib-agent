@@ -40,11 +40,12 @@ This repository follows the multi-language architecture, coding style, artifact 
         - **Cmajor (`src-cmajor`):** `cmaj generate --target=clap --output=var/build/cmajor/ ...` / `cmaj render --output=var/build/cmajor/ ...` (zero hot-loop transcendentals, `float64` phase, `& (N - 1)` power-of-2 ring buffers)
         - **CJS (`src-cjs`):** `var/build/cjs/` (`'use strict'`, asymmetric `const x= val`, zero semicolons, 4-space indent, `Object.create(null)`, `module.exports= Object.freeze({...})`)
         - ***nix Shell (`src-sh`):** `var/build/sh/` (`#!/usr/bin/env bash` with `set -euo pipefail` or `#!/usr/bin/env sh` with `set -eu`, strict LF/`+x`, `shellcheck` + `shfmt -i 4 -ci`)
+        - **TypeScript (`src-ts`):** `var/build/ts/` (erasable syntax only for zero-build `node` execution, `strict` + `noUncheckedIndexedAccess`, zero `any`, `lhs= rhs`, zero semicolons, 4-space indent)
     - **`mattbis` Language Libraries (`I:\lib\usr\lib-<lang>`):** Reuse existing libraries before duplicating primitives:
         - **MJS:** [`mattbis/lib-mjs`](https://github.com/mattbis/lib-mjs) (`I:\lib\usr\lib-mjs`)
         - **C++:** [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) — use for `I:\` CLAP templates and C++ code where it helps
         - **Cmajor:** [`mattbis/lib-cmajor`](https://github.com/mattbis/lib-cmajor) (`I:\lib\usr\lib-cmajor`) — use for `I:\pj\cmajor` and Cmajor DSP/CLAP projects
-        - **CJS, Go, Rust, Zig, Java, Python 3, C#, Kotlin, C, SH:** `lib-<lang>` does not exist yet (CJS shares `libag_` JS conventions with `lib-mjs` / `src-mjs`).
+        - **CJS, TypeScript, Go, Rust, Zig, Java, Python 3, C#, Kotlin, C, SH:** `lib-<lang>` does not exist yet (CJS and TypeScript share `libag_` JS conventions with `lib-mjs` / `src-mjs`).
 4. **`!04.SYN` — Repository Markdown & Script Discipline:**
     - Use relative Markdown links for intra-repo files (never `file://` links). Wrapper scripts under `local/sh/` must have explicit `.sh` and `.cmd` extensions.
 5. **`!05.CRT` — Self-Critical Engineering Stance (Anti-Sycophancy):**

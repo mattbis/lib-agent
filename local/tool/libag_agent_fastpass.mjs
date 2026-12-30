@@ -368,7 +368,7 @@ export async function fastpass_walk_repo(dir_abs, root_abs, acc= []) {
     return acc
 }
 
-export function fastpass_audit_js_line(rel_path, raw_line, line_no, is_cjs= false) {
+export function fastpass_audit_js_line(rel_path, raw_line, line_no, is_cjs= false, is_ts= false) {
     var violations= []
     var trimmed= raw_line.trim()
 
@@ -380,6 +380,22 @@ export function fastpass_audit_js_line(rel_path, raw_line, line_no, is_cjs= fals
     }
     if (trimmed.endsWith(';')) {
         violations.push(rel_path + ':' + line_no + ': !02.SYN trailing semicolon forbidden')
+    }
+
+    if (is_ts) {
+        var no_str= raw_line.replace(/(['"`])(?:\\.|(?!\1).)*\1/g, '$1$1')
+        if (/^\s*(?:export\s+)?(?:var|let|const|type)\b/.test(no_str)) {
+            if (/\s+=(?![=>])/.test(no_str)) {
+                violations.push(rel_path + ':' + line_no + ': !02.SYN space before `=` in declaration (`lhs= rhs` required)')
+            }
+            if (/[^=!<>+\-*/%&|^]=[^\s=>]/.test(no_str)) {
+                violations.push(rel_path + ':' + line_no + ': !02.SYN missing space after `=` in declaration (`lhs= rhs` required)')
+            }
+        }
+        if (/(?::\s*any\b|\bas\s+any\b|<any\b)/.test(no_str)) {
+            violations.push(rel_path + ':' + line_no + ': !04.TYP explicit `any` forbidden in TypeScript (use `unknown`)')
+        }
+        return violations
     }
 
     var decl_match= /^\s*(?:export\s+)?(?:var|let|const)\s+(?:[A-Za-z0-9_$]+|\{[^}]+\}|\[[^\]]+\])\s+=/.test(raw_line)
@@ -399,7 +415,7 @@ export function fastpass_audit_js_line(rel_path, raw_line, line_no, is_cjs= fals
     return violations
 }
 
-export function fastpass_audit_js_source(rel_path, content, is_cjs= false) {
+export function fastpass_audit_js_source(rel_path, content, is_cjs= false, is_ts= false) {
     var violations= []
     var lines= content.replace(/\r\n/g, '\n').split('\n')
     var base_name= path.basename(rel_path)
@@ -434,7 +450,7 @@ export function fastpass_audit_js_source(rel_path, content, is_cjs= false) {
             in_block_comment= false
         }
         if (!is_comment) {
-            violations.push(...fastpass_audit_js_line(rel_path, raw_line, l_idx + 1, is_cjs))
+            violations.push(...fastpass_audit_js_line(rel_path, raw_line, l_idx + 1, is_cjs, is_ts))
         } else if (raw_line.includes('\t')) {
             violations.push(rel_path + ':' + (l_idx + 1) + ': !02.SYN tab character forbidden (use 4 spaces)')
         }
@@ -445,11 +461,15 @@ export function fastpass_audit_js_source(rel_path, content, is_cjs= false) {
 }
 
 export function fastpass_audit_mjs_source(rel_path, content) {
-    return fastpass_audit_js_source(rel_path, content, false)
+    return fastpass_audit_js_source(rel_path, content, false, false)
 }
 
 export function fastpass_audit_cjs_source(rel_path, content) {
-    return fastpass_audit_js_source(rel_path, content, true)
+    return fastpass_audit_js_source(rel_path, content, true, false)
+}
+
+export function fastpass_audit_ts_source(rel_path, content) {
+    return fastpass_audit_js_source(rel_path, content, false, true)
 }
 
 export async function fastpass_audit_repo(ctx) {
@@ -458,6 +478,7 @@ export async function fastpass_audit_repo(ctx) {
     var checked_counts= Object.create(null)
     checked_counts.mjs= 0
     checked_counts.cjs= 0
+    checked_counts.ts= 0
     checked_counts.md= 0
     checked_counts.agent_txt= 0
     checked_counts.scripts= 0
@@ -487,6 +508,10 @@ export async function fastpass_audit_repo(ctx) {
             checked_counts.cjs= checked_counts.cjs + 1
             var cjs_src= await fs.readFile(abs, 'utf8')
             violations.push(...fastpass_audit_cjs_source(rel, cjs_src))
+        } else if (rel.endsWith('.ts') || rel.endsWith('.mts') || rel.endsWith('.cts')) {
+            checked_counts.ts= checked_counts.ts + 1
+            var ts_src= await fs.readFile(abs, 'utf8')
+            violations.push(...fastpass_audit_ts_source(rel, ts_src))
         } else if (rel.endsWith('.md')) {
             checked_counts.md= checked_counts.md + 1
             var md_src= await fs.readFile(abs, 'utf8')
@@ -601,6 +626,7 @@ export async function fastpass_run_cli(raw_argv= process.argv.slice(2)) {
             process.stdout.write(
                 '@checked{mjs:' + audit_res.checked.mjs +
                 ', cjs:' + audit_res.checked.cjs +
+                ', ts:' + audit_res.checked.ts +
                 ', md:' + audit_res.checked.md +
                 ', agent_txt:' + audit_res.checked.agent_txt +
                 ', scripts:' + audit_res.checked.scripts + '}\n'

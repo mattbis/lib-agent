@@ -1,0 +1,21 @@
+#!/usr/bin/env agent-fastpass
+#:: LIBAG_TS_SPEC v3.0 :: SRC_TS_FASTPASS [TOK_OPT=MAX | FMT=AGENT_DSL]
+@meta{proj:lib-agent, lang:ts, std:ts_erasable_esm, channels:src-ts|src-ts.dev|src-ts.main|src-ts.testing, ns:libag_, lic:GPL-3.0-or-later, build_out:var/build/ts}
+@refs{human:res/src-ts/rules-fastpass.md, lic_spec:res/agent/current/01-license-freesoftware.agent.txt, mjs_spec:res/src-mjs/rules-fastpass.agent.txt, suggested:doc/suggested/ts-style.md, jump:doc/agent-jump-table.md, lib_repo:https://github.com/mattbis/lib-mjs}
+
+#:: JUMP_VECTOR [id | slot | agent_spec | human_spec | target_doc]
+01 | LIC  | res/agent/current/01-license-freesoftware.agent.txt | res/agent/current/01-license-freesoftware.md | LICENSE
+02 | ETH  | res/agent/current/02-architecture-ethos.agent.txt   | res/agent/current/02-architecture-ethos.md   | doc/TODO.md
+03 | TOP  | res/agent/current/03-topology-var.agent.txt         | res/agent/current/03-topology-var.md         | doc/agent-jump-table.md
+23 | TS   | res/src-ts/rules-fastpass.agent.txt                  | res/src-ts/rules-fastpass.md                  | doc/suggested/ts-style.md
+
+#:: KERNEL_AXIOMS [SRC_TS_CONSTRAINTS — VIOLATION == HALT]
+!01.LIC :: spdx_hdr == `// SPDX-License-Identifier: GPL-3.0-or-later` && release == ALWAYS(GNU_GPL_v3)
+!02.SYN :: assign == `lhs= rhs` (0_sp_pre, 1_sp_post) && semi == NEVER && indent == 4_SP(!tabs) && links == REL_PATH_ONLY(!file://)
+!03.API :: file == `libag_<snake|Pascal|name.0>.ts` && fn == `<topic>_<snake>` (!camelCase) && get_set == `fn(ctx,val?)` && dual_api == fn_prim+thin_cls && erasable_only == TRUE(!enum,!namespace,!param_props)
+!04.TYP :: strict == TRUE && noUncheckedIndexedAccess == TRUE && verbatimModuleSyntax == TRUE && `any` == FORBIDDEN(use `unknown`) && type_gymnastics == FORBIDDEN
+!05.DEP :: hdr_order == [// 1p (`node:...` + `import type`), // 2p (`./libag_*.ts`), // 3p (static `src-ts.dev/3p/`)] && prod_npm == ZERO && `@types/*` == MIN_ONLY
+!06.TOP :: channels == `src-ts.{dev,main,testing}` && artifacts == `var/{build/ts,dist,release}` && empty_dev_stubs == PRESERVE && !duplicating_src_mjs
+!07.EXE :: runtime == `node` (native_strip_types) | `tsc --noEmit` | `outDir:var/build/ts` && non_op == `invariant(c,m)` | mem == SAB+Atomics(0_GC)
+!08.SEC :: dict == `Object.create(null)`|`Map` (!`{}`) && const == `Object.freeze({...} as const)` && opt == `Object.hasOwn`|`arg_get_opt` (!`||`) && gate == `timingSafeEqual`
+!09.TST :: runner == `node --test` && expected_throws == ZERO && assert == behavioral(SAB_strides, 0xAA_canary, state_fsm, imut_log)
