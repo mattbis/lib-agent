@@ -10,7 +10,7 @@
 ## 1. Universal Free Software Mandate (`GPLv3`)
 
 - **Always Released as GNU GPL Version 3:**
-    - We are Free Software ("free as in freedom"). All code, libraries, tools, scripts, and templates authored across `lib-agent`, `underwyrt`, and sibling `lib-*` repositories—across **every language** (`src-mjs`, `src-cjs`, `src-go`, `src-rs`, `src-cpp`, `src-zig`, `src-java`, `src-py3`, `src-cs`, `src-kt`, `src-c`, `src-cmajor`, `src-sh`)—are **always released under the GNU General Public License Version 3 (`GPL-3.0-or-later`)**.
+    - We are Free Software ("free as in freedom"). All code, libraries, tools, scripts, and templates authored across `lib-agent`, `underwyrt`, and sibling `lib-*` repositories—across **every language** (`src-mjs`, `src-cjs`, `src-ts`, `src-go`, `src-rs`, `src-cpp`, `src-zig`, `src-java`, `src-py3`, `src-cs`, `src-kt`, `src-c`, `src-cmajor`, `src-sh`, `src-ps1`)—are **always released under the GNU General Public License Version 3 (`GPL-3.0-or-later`)**.
     - Every user and downstream recipient is guaranteed the four essential software freedoms: to run, study, redistribute, and distribute modified versions of the program under the same copyleft terms.
 - **Root `LICENSE` File:**
     - Every repository must maintain a root [`LICENSE`](../../../LICENSE) file containing the full GNU GPLv3 text.
@@ -25,7 +25,7 @@
     // SPDX-License-Identifier: GPL-3.0-or-later
     // Copyright (C) Matthew & Contributors — Free Software (GNU GPLv3)
     ```
-- **Hash Comment Languages (`.py`, `.sh`, `CMakeLists.txt`, `Makefile`, `.toml`, `.yaml`):**
+- **Hash Comment Languages (`.py`, `.sh`, `.ps1`, `CMakeLists.txt`, `Makefile`, `.toml`, `.yaml`):**
     ```text
     # SPDX-License-Identifier: GPL-3.0-or-later
     # Copyright (C) Matthew & Contributors — Free Software (GNU GPLv3)

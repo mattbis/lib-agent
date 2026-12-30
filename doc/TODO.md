@@ -41,6 +41,9 @@ Here are some rough guidelines on how these fit into my projects, both completed
 - TypeScript (TS)
     - Erasable-syntax-first TypeScript (`.ts`/`.mts`/`.cts`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, zero `any` or type gymnastics) for zero-build Node execution and `.d.ts` contracts (`var/build/ts`), sharing `libag_` JS style with `src-mjs` without duplicating `src-mjs` modules
     - `src-ts`  `src-ts.dev`  `src-ts.main`
+- PowerShell (PS1)
+    - Bounded Windows & cross-platform PowerShell (`pwsh` 7+ / Windows PowerShell 5.1) automation (`Set-StrictMode -Version Latest`, `$ErrorActionPreference = 'Stop'`, zero aliases, `-LiteralPath`, `PSScriptAnalyzer`)
+    - `src-ps1`  `src-ps1.dev`  `src-ps1.main`
 
 For each language, we need to have solid rules for style... I like all code to be consistent and not a BULL OF MUD. Therefore the first task is to generalise the repo structure and to separate things into agnostic and common across programming.
 

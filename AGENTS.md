@@ -31,6 +31,7 @@ Before proposing architecture, editing code, or running build commands in `lib-a
     - **CJS (`21`):** [`res/src-cjs/rules-fastpass.agent.txt`](res/src-cjs/rules-fastpass.agent.txt) | [`.md`](res/src-cjs/rules-fastpass.md)
     - **SH (`22`):** [`res/src-sh/rules-fastpass.agent.txt`](res/src-sh/rules-fastpass.agent.txt) | [`.md`](res/src-sh/rules-fastpass.md)
     - **TS (`23`):** [`res/src-ts/rules-fastpass.agent.txt`](res/src-ts/rules-fastpass.agent.txt) | [`.md`](res/src-ts/rules-fastpass.md)
+    - **PS1 (`24`):** [`res/src-ps1/rules-fastpass.agent.txt`](res/src-ps1/rules-fastpass.agent.txt) | [`.md`](res/src-ps1/rules-fastpass.md)
 
 ---
 
@@ -44,7 +45,7 @@ Before proposing architecture, editing code, or running build commands in `lib-a
         - **Rust:** [`mattbis/lib-rs`](https://github.com/mattbis/lib-rs) (`I:\lib\usr\lib-rs`) — zero-dependency `1p` primitives (RFC 8259 JSON, etc.)
         - **C++:** [`mattbis/lib-cpp`](https://github.com/mattbis/lib-cpp) (`I:\lib\usr\lib-cpp`) — **use for `I:\` CLAP templates and C++ code where it helps**
         - **Cmajor:** [`mattbis/lib-cmajor`](https://github.com/mattbis/lib-cmajor) (`I:\lib\usr\lib-cmajor`) — **use for `I:\pj\cmajor` and Cmajor DSP/CLAP projects**
-        - **CJS, TypeScript, Go, Zig, Java, Python 3, C#, Kotlin, C, SH:** `lib-<lang>` does not exist yet (CJS and TypeScript share `libag_` JS conventions with `lib-mjs` / `src-mjs`).
+        - **CJS, TypeScript, Go, Zig, Java, Python 3, C#, Kotlin, C, SH, PS1:** `lib-<lang>` does not exist yet (CJS and TypeScript share `libag_` JS conventions with `lib-mjs` / `src-mjs`).
 4. **`!04.SYN` — Canonical Repository Hygiene:** In MJS (`src-mjs`), CJS (`src-cjs`), and TypeScript (`src-ts`), enforce asymmetric assignment (`var x= val` / `const x= val`), zero semicolons, 4-space indentation, `libag_` file prefixes, `snake_case` topic-prefixed functions, and relative Markdown links (`file://` links are forbidden inside repo Markdown).
 5. **`!05.CRT` — Epistemic Critique & Anti-Sycophancy ([`doc/prompts/self-critical-agent.md`](doc/prompts/self-critical-agent.md)):**
     - Evaluate whether a requested change is actually a good idea before executing. Push back concisely on XY problems, unnecessary abstractions, or 20-line stdlib replacements.

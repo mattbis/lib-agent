@@ -472,6 +472,47 @@ export function fastpass_audit_ts_source(rel_path, content) {
     return fastpass_audit_js_source(rel_path, content, false, true)
 }
 
+export function fastpass_audit_ps1_source(rel_path, content) {
+    var violations= []
+    var lines= content.replace(/\r\n/g, '\n').split('\n')
+    var base_name= path.basename(rel_path)
+
+    if (!base_name.startsWith('libag_') && !base_name.startsWith('libag-')) {
+        violations.push(rel_path + ': !03.API file missing `libag_` prefix')
+    }
+    if (!content.includes(FASTPASS_DEFAULTS.spdx_tag)) {
+        violations.push(rel_path + ': !01.LIC missing `' + FASTPASS_DEFAULTS.spdx_tag + '` header')
+    }
+
+    var idx_1p= content.indexOf('# 1p')
+    var idx_2p= content.indexOf('# 2p')
+    var idx_3p= content.indexOf('# 3p')
+    if (idx_1p === -1 || idx_2p === -1 || idx_3p === -1 || !(idx_1p < idx_2p && idx_2p < idx_3p)) {
+        violations.push(rel_path + ': !04.DEP missing or out-of-order `# 1p` -> `# 2p` -> `# 3p` headers')
+    }
+    if (!/^\s*Set-StrictMode\s+-Version\s+Latest\b/m.test(content)) {
+        violations.push(rel_path + ': !03.MOD missing `Set-StrictMode -Version Latest`')
+    }
+    if (!/^\s*\$ErrorActionPreference\s*=\s*['"]Stop['"]/m.test(content)) {
+        violations.push(rel_path + ': !03.MOD missing `$ErrorActionPreference = \'Stop\'`')
+    }
+
+    var l_idx= 0
+    while (l_idx < lines.length) {
+        var raw_line= lines[l_idx]
+        var trimmed= raw_line.trim()
+        if (raw_line.includes('\t')) {
+            violations.push(rel_path + ':' + (l_idx + 1) + ': !02.SYN tab character forbidden (use 4 spaces)')
+        }
+        if (!trimmed.startsWith('#') && /\b(?:Invoke-Expression|iex)\b/i.test(raw_line)) {
+            violations.push(rel_path + ':' + (l_idx + 1) + ': !05.SAF `Invoke-Expression` (`iex`) forbidden')
+        }
+        l_idx= l_idx + 1
+    }
+
+    return violations
+}
+
 export async function fastpass_audit_repo(ctx) {
     fastpass_invariant(ctx && typeof ctx === 'object', 'fastpass_audit_repo: valid ctx required')
     var violations= []
@@ -479,6 +520,7 @@ export async function fastpass_audit_repo(ctx) {
     checked_counts.mjs= 0
     checked_counts.cjs= 0
     checked_counts.ts= 0
+    checked_counts.ps1= 0
     checked_counts.md= 0
     checked_counts.agent_txt= 0
     checked_counts.scripts= 0
@@ -512,6 +554,10 @@ export async function fastpass_audit_repo(ctx) {
             checked_counts.ts= checked_counts.ts + 1
             var ts_src= await fs.readFile(abs, 'utf8')
             violations.push(...fastpass_audit_ts_source(rel, ts_src))
+        } else if (rel.endsWith('.ps1') && !rel.startsWith('sh/')) {
+            checked_counts.ps1= checked_counts.ps1 + 1
+            var ps1_src= await fs.readFile(abs, 'utf8')
+            violations.push(...fastpass_audit_ps1_source(rel, ps1_src))
         } else if (rel.endsWith('.md')) {
             checked_counts.md= checked_counts.md + 1
             var md_src= await fs.readFile(abs, 'utf8')
@@ -627,6 +673,7 @@ export async function fastpass_run_cli(raw_argv= process.argv.slice(2)) {
                 '@checked{mjs:' + audit_res.checked.mjs +
                 ', cjs:' + audit_res.checked.cjs +
                 ', ts:' + audit_res.checked.ts +
+                ', ps1:' + audit_res.checked.ps1 +
                 ', md:' + audit_res.checked.md +
                 ', agent_txt:' + audit_res.checked.agent_txt +
                 ', scripts:' + audit_res.checked.scripts + '}\n'

@@ -18,6 +18,7 @@ cmajor  | src-cmajor | src-cmajor.dev | src-cmajor.main | src-cmajor.testing | d
 cjs     | src-cjs    | src-cjs.dev    | src-cjs.main    | src-cjs.testing    | Node CommonJS hosts (`require`/`module.exports=`), shares MJS style
 sh      | src-sh     | src-sh.dev     | src-sh.main     | src-sh.testing     | bounded *nix shell wrappers & orchestration (`sh`/`bash` strict mode)
 ts      | src-ts     | src-ts.dev     | src-ts.main     | src-ts.testing     | erasable-first TypeScript (`node` native strip-types, `.d.ts`, `var/build/ts`)
+ps1     | src-ps1    | src-ps1.dev    | src-ps1.main    | src-ps1.testing    | bounded PowerShell automation (`Set-StrictMode`, `$ErrorActionPreference = 'Stop'`, `var/build/ps1`)
 
 [AXIOM::VAR_OUTPUT_DISCIPLINE]
 !no_root_splatter :: FORBID scattered `target/`, `build/`, `dist/`, `__pycache__/`, `.gradle/`, `.kotlin/`, `zig-cache/` in repo root or `src-*`

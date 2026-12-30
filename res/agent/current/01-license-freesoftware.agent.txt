@@ -10,7 +10,7 @@ manifests   :: `package.json` | `Cargo.toml` | `pyproject.toml` => `license = "G
 
 [HEADER::SOURCE_STAMP]
 c_family    :: {.mjs,.cjs,.go,.rs,.c,.h,.cpp,.hpp,.zig,.java,.cs,.kt,.kts,.cmajor} => `// SPDX-License-Identifier: GPL-3.0-or-later`
-hash_family :: {.py,.sh,CMakeLists.txt,Makefile,.toml}                => `# SPDX-License-Identifier: GPL-3.0-or-later`
+hash_family :: {.py,.sh,.ps1,CMakeLists.txt,Makefile,.toml}           => `# SPDX-License-Identifier: GPL-3.0-or-later`
 batch_cmd   :: {.cmd}                              => `REM SPDX-License-Identifier: GPL-3.0-or-later`
 
 [POLICY::3P_STATIC_VENDORING]

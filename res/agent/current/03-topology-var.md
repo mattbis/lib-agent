@@ -27,6 +27,7 @@ Never dump source files into a generic `src/` folder. Every language is isolated
 | **CJS (Node CommonJS)** | `src-cjs` | `src-cjs.dev/` | `src-cjs.main/` | `src-cjs.testing/` | Node CommonJS hosts (`'use strict'`, `require`/`module.exports=`); shares `src-mjs` style. |
 | ***nix Shell (`sh` / `bash`)** | `src-sh` | `src-sh.dev/` | `src-sh.main/` | `src-sh.testing/` | Bounded *nix wrappers & orchestration (`set -euo pipefail` / `set -eu`, LF/`+x`, `shellcheck`/`shfmt`). |
 | **TypeScript** | `src-ts` | `src-ts.dev/` | `src-ts.main/` | `src-ts.testing/` | Erasable-first TypeScript (`node` native type stripping, `.d.ts`, `var/build/ts`); shares `src-mjs` style. |
+| **PowerShell (`.ps1`)** | `src-ps1` | `src-ps1.dev/` | `src-ps1.main/` | `src-ps1.testing/` | Bounded PowerShell automation (`Set-StrictMode -Version Latest`, `$ErrorActionPreference = 'Stop'`, `-LiteralPath`, `var/build/ps1`). |
 
 ---
 
@@ -50,7 +51,8 @@ var/
 │   ├── cmajor/                      # Cmajor generated C++/.clap/WAV probe builds (`var/build/cmajor`)
 │   ├── cjs/                         # Bundled/staged CJS outputs (`var/build/cjs`)
 │   ├── sh/                          # Shell test/scratch outputs (`var/build/sh`)
-│   └── ts/                          # TypeScript `tsc` emitted JS, `.d.ts`, `.tsbuildinfo` (`var/build/ts`)
+│   ├── ts/                          # TypeScript `tsc` emitted JS, `.d.ts`, `.tsbuildinfo` (`var/build/ts`)
+│   └── ps1/                         # PowerShell test/scratch outputs (`var/build/ps1`)
 ├── dist/                            # Distribution packages formatted for package managers (.deb, .rpm, .tar.zst, wheels)
 └── release/                         # Cryptographically signed release artifacts & checksum manifests
 ```
@@ -89,7 +91,8 @@ lib-agent/
 │   ├── src-cmajor/                  # Cmajor coding rules & fast-pass specs
 │   ├── src-cjs/                     # Node CJS coding rules & fast-pass specs (mirrors src-mjs style)
 │   ├── src-sh/                      # *nix shell (sh/bash) coding rules & fast-pass specs
-│   └── src-ts/                      # TypeScript coding rules & fast-pass specs (mirrors src-mjs style)
+│   ├── src-ts/                      # TypeScript coding rules & fast-pass specs (mirrors src-mjs style)
+│   └── src-ps1/                     # PowerShell (.ps1) coding rules & fast-pass specs
 └── doc/
     ├── agent-jump-table.md          # Master concern & multi-language jump table
     ├── TODO.md                      # Architectural roadmap & language notes
