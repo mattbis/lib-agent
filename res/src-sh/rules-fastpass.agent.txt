@@ -15,6 +15,6 @@
 !03.SHB :: shebang == `#!/usr/bin/env sh` (strict_posix, ZERO bashisms) || `#!/usr/bin/env bash` (explicit bash)
 !04.MOD :: bash_strict == `set -euo pipefail` && posix_strict == `set -eu` && !stray_set_x(!secrets) && !bare_set_plus_e(use_if_or_rc)
 !05.QOT :: quote_all == `"$var"` & `"$@"` && cmd_sub == `$(...)`(!backticks) && opt_end == `--` && stderr == `>&2` && printf_over_echo
-!06.DEP :: tiers == [# 1p (POSIX/coreutils), # 2p (source libag_*.sh), # 3p (static `src-sh.dev/3p/`)] && tool_gate == `shellcheck` + `shfmt` + `sh/bash -n`
-!07.SYN :: indent == 4_SP && files == `libag_<topic>.sh` && fns == `<topic>_<action_snake>` && consts == `UPPER_SNAKE_READONLY`
+!06.DEP :: tiers == [# 1p (POSIX/coreutils), # 2p (source <ns>_*.sh), # 3p (static `src-sh.dev/3p/`)] && tool_gate == `shellcheck` + `shfmt` + `sh/bash -n`
+!07.SYN :: indent == 4_SP && files == `<ns>_<topic>.sh` (<ns>=repo_pfx) && fns == `<topic>_<action_snake>` && consts == `UPPER_SNAKE_READONLY`
 !08.OUT :: artifacts == `var/build/sh/` && temp_cleanup == `trap cleanup EXIT INT TERM` (`mktemp -d`)

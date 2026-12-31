@@ -13,6 +13,6 @@
 !01.LIC :: spdx_hdr == `// SPDX-License-Identifier: GPL-3.0-or-later` && release == ALWAYS(GNU_GPL_v3)
 !02.SUB :: dialect == ORTHODOX_CPP20 && flags == `-fno-exceptions -fno-rtti -Wall -Wextra -Werror`
 !03.MEM :: ownership == arena_or_fixed_buffer_or_unique && !shared_ptr_graphs && !raw_owning_new_delete && !macro_magic
-!04.DEP :: includes == [// 1p (<cstdint>/stdlib), // 2p ("libag_*.hpp" / `lib-cpp`), // 3p (static `src-cpp.dev/3p/`)] && lib_hint == (`lib-cpp` at `I:\lib\usr\lib-cpp` for `I:\` CLAP templates & C++ code)
-!05.SYN :: indent == 4_SP && files == `libag_<topic>.{hpp,cpp}` && fns == `<topic>_<action_snake>`
+!04.DEP :: includes == [// 1p (<cstdint>/stdlib), // 2p ("<ns>_*.hpp" / `lib-cpp`), // 3p (static `src-cpp.dev/3p/`)] && lib_hint == (`lib-cpp` at `I:\lib\usr\lib-cpp` for `I:\` CLAP templates & C++ code)
+!05.SYN :: indent == 4_SP && files == `<ns>_<topic>.{hpp,cpp}` (<ns>=repo_pfx) && fns == `<topic>_<action_snake>`
 !06.OUT :: cmake_build == `var/build/cpp/` && dist == `var/dist/` && release == `var/release/`

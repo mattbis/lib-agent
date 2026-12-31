@@ -1,12 +1,12 @@
 #!/usr/bin/env agent-fastpass
 #:: LIBAG_CONCERN[03/API] :: NAMING & API_SURFACE
-@ctx{id:03-naming-api, pair:03-naming-api.md, ns:libag_, doc:doc/CODE_STYLE.md}
+@ctx{id:03-naming-api, pair:03-naming-api.md, ns:<repo_ns>_ (ex:libag_), doc:doc/CODE_STYLE.md}
 
 [MATRIX::IDENTIFIERS]
-# kind          | pattern                       | canonical_examples
-file_mod        | `libag_<snake_case>.mjs`      | `libag_lifecycle.mjs`, `libag_worker_op.mjs`, `libag_arg.mjs`
-file_cls        | `libag_<PascalCase>.mjs`      | `libag_AgentWorkerClient.mjs`, `libag_AgentWorkerRuntime.mjs`
-file_seed       | `libag_<name>.0.mjs`          | `libag_config.0.mjs`, `libag_filter.0.mjs`, `libag_self_check.0.mjs`
+# kind          | pattern                       | canonical_examples (lib-agent: ns=libag_)
+file_mod        | `<ns>_<snake_case>.mjs`       | `libag_lifecycle.mjs`, `libag_worker_op.mjs`, `libag_arg.mjs`
+file_cls        | `<ns>_<PascalCase>.mjs`       | `libag_AgentWorkerClient.mjs`, `libag_AgentWorkerRuntime.mjs`
+file_seed       | `<ns>_<name>.0.mjs`           | `libag_config.0.mjs`, `libag_filter.0.mjs`, `libag_self_check.0.mjs`
 fn_export       | `<topic>_<action_snake_case>` | `volume_imprint()`, `volume_has_mask()`, `descenthash_compute_single()`
 
 [RULES::API_SHAPE]

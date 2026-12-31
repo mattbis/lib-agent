@@ -12,9 +12,9 @@
 #:: KERNEL_AXIOMS [SRC_TS_CONSTRAINTS — VIOLATION == HALT]
 !01.LIC :: spdx_hdr == `// SPDX-License-Identifier: GPL-3.0-or-later` && release == ALWAYS(GNU_GPL_v3)
 !02.SYN :: assign == `lhs= rhs` (0_sp_pre, 1_sp_post) && semi == NEVER && indent == 4_SP(!tabs) && links == REL_PATH_ONLY(!file://)
-!03.API :: file == `libag_<snake|Pascal|name.0>.ts` && fn == `<topic>_<snake>` (!camelCase) && get_set == `fn(ctx,val?)` && dual_api == fn_prim+thin_cls && erasable_only == TRUE(!enum,!namespace,!param_props)
+!03.API :: file == `<ns>_<snake|Pascal|name.0>.ts` (<ns>=repo_pfx) && fn == `<topic>_<snake>` (!camelCase) && get_set == `fn(ctx,val?)` && dual_api == fn_prim+thin_cls && erasable_only == TRUE(!enum,!namespace,!param_props)
 !04.TYP :: strict == TRUE && noUncheckedIndexedAccess == TRUE && verbatimModuleSyntax == TRUE && `any` == FORBIDDEN(use `unknown`) && type_gymnastics == FORBIDDEN
-!05.DEP :: hdr_order == [// 1p (`node:...` + `import type`), // 2p (`./libag_*.ts`), // 3p (static `src-ts.dev/3p/`)] && prod_npm == ZERO && `@types/*` == MIN_ONLY
+!05.DEP :: hdr_order == [// 1p (`node:...` + `import type`), // 2p (`./<ns>_*.ts`), // 3p (static `src-ts.dev/3p/`)] && prod_npm == ZERO && `@types/*` == MIN_ONLY
 !06.TOP :: channels == `src-ts.{dev,main,testing}` && artifacts == `var/{build/ts,dist,release}` && empty_dev_stubs == PRESERVE && !duplicating_src_mjs
 !07.EXE :: runtime == `node` (native_strip_types) | `tsc --noEmit` | `outDir:var/build/ts` && non_op == `invariant(c,m)` | mem == SAB+Atomics(0_GC)
 !08.SEC :: dict == `Object.create(null)`|`Map` (!`{}`) && const == `Object.freeze({...} as const)` && opt == `Object.hasOwn`|`arg_get_opt` (!`||`) && gate == `timingSafeEqual`

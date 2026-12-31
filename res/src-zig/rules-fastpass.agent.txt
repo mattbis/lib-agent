@@ -11,8 +11,8 @@
 
 #:: KERNEL_AXIOMS [SRC_ZIG_CONSTRAINTS — VIOLATION == HALT]
 !01.LIC :: spdx_hdr == `// SPDX-License-Identifier: GPL-3.0-or-later` && release == ALWAYS(GNU_GPL_v3)
-!02.FMT :: formatter == `zig fmt` (4_SP) && files == `libag_<topic>.zig` && fns == `<topic>_<action_snake>`
-!03.DEP :: imports == [// 1p (`@import("std")`), // 2p (`@import("libag_*.zig")`), // 3p (static `src-zig.dev/3p/`)]
+!02.FMT :: formatter == `zig fmt` (4_SP) && files == `<ns>_<topic>.zig` (<ns>=repo_pfx) && fns == `<topic>_<action_snake>`
+!03.DEP :: imports == [// 1p (`@import("std")`), // 2p (`@import("<ns>_*.zig")`), // 3p (static `src-zig.dev/3p/`)]
 !04.MEM :: alloc == EXPLICIT_PARAM(`allocator: std.mem.Allocator` | caller_slice `[]u8`) && !global_hidden_alloc
 !05.ERR :: cleanup == immediate(`defer` | `errdefer`) && pub_api_err == EXPLICIT_ERROR_SET(!`anyerror`)
 !06.OUT :: cache_and_prefix == `var/build/zig/{cache,out}` (!root `.zig-cache/` or `zig-out/`)

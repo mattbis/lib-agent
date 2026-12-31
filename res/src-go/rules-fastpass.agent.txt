@@ -11,7 +11,7 @@
 
 #:: KERNEL_AXIOMS [SRC_GO_CONSTRAINTS — VIOLATION == HALT]
 !01.LIC :: spdx_hdr == `// SPDX-License-Identifier: GPL-3.0-or-later` && release == ALWAYS(GNU_GPL_v3)
-!02.FMT :: formatter == `gofmt -s` && file_prefix == `libag_<topic>.go`
+!02.FMT :: formatter == `gofmt -s` && file_prefix == `<ns>_<topic>.go` (<ns>=repo_pfx)
 !03.DEP :: imports == [// 1p (stdlib), // 2p (internal/lib-*), // 3p (static vendor `-mod=vendor`)] && stdlib_first == TRUE
 !04.EXE :: blocking_fn_arg0 == `ctx context.Context` && !orphan_goroutines && !init_magic && !hot_path_reflect
 !05.ERR :: explicit_err_wrap == `fmt.Errorf("<op>: %w", err)` && !silent_err_discard

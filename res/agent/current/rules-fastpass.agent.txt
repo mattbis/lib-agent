@@ -1,6 +1,6 @@
 #!/usr/bin/env agent-fastpass
 #:: LIBAG_EMPIRE_SPEC v3.0 :: UNIVERSAL_AGNOSTIC_INDEX [TOK_OPT=MAX | FMT=AGENT_DSL]
-@meta{proj:lib-agent, ns:libag_, lic:GPL-3.0-or-later, ethos:FREE_SOFTWARE_FOREVER_CODE, root_lic:LICENSE}
+@meta{proj:lib-agent, ns:<repo_ns>_ (ex:libag_), lic:GPL-3.0-or-later, ethos:FREE_SOFTWARE_FOREVER_CODE, root_lic:LICENSE}
 @refs{human:res/agent/current/rules-fastpass.md, jump:doc/agent-jump-table.md, todo:doc/TODO.md, suggested:doc/suggested/README.md, prompts:doc/prompts/README.md, vendors:doc/vendors.md}
 
 #:: JUMP_VECTOR [id | slot | agent_spec | human_spec | target_doc]
@@ -27,7 +27,7 @@
 #:: KERNEL_AXIOMS [UNIVERSAL_HARD_CONSTRAINTS — VIOLATION == HALT]
 !01.LIC :: code_release == ALWAYS(GPL-3.0-or-later) && spdx_hdr == REQUIRED_ALL_LANGS && 3p_lic == GPLv3_COMPAT_FREE_SW && !proprietary
 !02.ETH :: forever_code == TRUE && deps == STATIC_3P_ONLY(!remote_pkg_roulette) && import_tiers == [1p, 2p, 3p] && !ball_of_mud
-!03.TOP :: channels == `src-{mjs,cjs,ts,go,rs,cpp,zig,java,py3,cs,kt,c,cmajor,sh,ps1}.{dev,main,testing}` && artifacts == `var/{build,dist,release}` (!root_splatter)
+!03.TOP :: channels == `src-{mjs,cjs,ts,go,rs,cpp,zig,java,py3,cs,kt,c,cmajor,sh,ps1}.{dev,main,testing}` && artifacts == `var/{build,dist,release}` (!root_splatter) && file_ns == `<ns>_` (from target repo, e.g. `libag_` for `lib-agent`; NEVER copy `libag_` into other repos)
 !04.LLM :: obey(`doc/suggested/llm-guardrails.md`) |> zero unrequested deps, zero architecture drift, preserve `.dev` stubs
 !05.CRT :: obey(`doc/prompts/self-critical-agent.md`) |> evaluate_if_good_idea_before_acting && truth > appeasement && falsify_own_draft
 
@@ -43,7 +43,7 @@ cs     | NO  | -                                     | -                     | n
 kt     | NO  | -                                     | -                     | not yet
 c      | NO  | -                                     | -                     | not yet
 cmajor | YES | https://github.com/mattbis/lib-cmajor | I:\lib\usr\lib-cmajor | USE for I:\pj\cmajor & Cmajor DSP/CLAP projects
-cjs    | NO  | -                                     | -                     | Node CommonJS hosts (shares libag_ JS style with lib-mjs)
+cjs    | NO  | -                                     | -                     | Node CommonJS hosts (shares <ns>_ JS style with lib-mjs)
 sh     | NO  | -                                     | -                     | not yet
-ts     | NO  | -                                     | -                     | Erasable TypeScript (shares libag_ JS style with lib-mjs)
+ts     | NO  | -                                     | -                     | Erasable TypeScript (shares <ns>_ JS style with lib-mjs)
 ps1    | NO  | -                                     | -                     | not yet

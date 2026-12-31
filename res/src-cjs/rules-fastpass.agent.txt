@@ -12,8 +12,8 @@
 #:: KERNEL_AXIOMS [SRC_CJS_CONSTRAINTS — VIOLATION == HALT]
 !01.LIC :: spdx_hdr == `// SPDX-License-Identifier: GPL-3.0-or-later` && `'use strict'` == TOP_OF_FILE && release == ALWAYS(GNU_GPL_v3)
 !02.SYN :: assign == `lhs= rhs` (0_sp_pre, 1_sp_post) && semi == NEVER && indent == 4_SP(!tabs) && links == REL_PATH_ONLY(!file://)
-!03.API :: file == `libag_<snake|Pascal|name.0>.cjs` && fn == `<topic>_<snake>` (!camelCase) && get_set == `fn(ctx,val?)` && dual_api == fn_prim+thin_cls && exports == `module.exports= Object.freeze({...})`
-!04.DEP :: hdr_order == [// 1p (`require('node:...')`), // 2p (`require('./libag_*.cjs')`), // 3p (static `src-cjs.dev/3p/`)] && prod_npm == ZERO
+!03.API :: file == `<ns>_<snake|Pascal|name.0>.cjs` (<ns>=repo_pfx) && fn == `<topic>_<snake>` (!camelCase) && get_set == `fn(ctx,val?)` && dual_api == fn_prim+thin_cls && exports == `module.exports= Object.freeze({...})`
+!04.DEP :: hdr_order == [// 1p (`require('node:...')`), // 2p (`require('./<ns>_*.cjs')`), // 3p (static `src-cjs.dev/3p/`)] && prod_npm == ZERO
 !05.TOP :: channels == `src-cjs.{dev,main,testing}` && artifacts == `var/{build/cjs,dist,release}` && empty_dev_stubs == PRESERVE && !duplicating_src_mjs
 !06.EXE :: non_op == `invariant(c,m)` | op == `run_operation(ctx,steps)`+`micro_pause.yield` | mem == SAB+Atomics(0_GC) | worker == 3_file_split(op,Client,Runtime).cjs | entry == `require.main === module`
 !07.SEC :: dict == `Object.create(null)`|`Map` (!`{}`) && const == `Object.freeze` && opt == `Object.hasOwn`|`arg_get_opt` (!`||`) && gate == `timingSafeEqual`

@@ -14,6 +14,6 @@
 !02.SUB :: std == ISO_C11_C17 && flags == `-std=c11 -Wall -Wextra -Werror -Wpedantic -Wstrict-prototypes -Wmissing-prototypes -Wconversion -Wvla -fno-common -fno-strict-aliasing`
 !03.MEM :: alloc == caller_slice_or_explicit_arena && !hidden_malloc && !vla && !alloca && bounds == EXPLICIT_PTR_LEN(`!strcpy|!sprintf|!gets|!atoi`)
 !04.ERR :: cleanup == KERNEL_GOTO_LADDER(`goto err_*` / `goto out`) && status == EXPLICIT_ENUM_RET(`0 == LIBAG_OK`) && !pointer_typedefs
-!05.DEP :: includes == [// 1p (`<stdint.h>`, `<stddef.h>`), // 2p (`"libag_*.h"`), // 3p (static `src-c.dev/3p/`)]
-!06.SYN :: indent == 4_SP(!tabs) && files == `libag_<topic>.{h,c}` && pub_syms == `libag_<topic>_<action>` && zero_arg_fn == `(void)`
+!05.DEP :: includes == [// 1p (`<stdint.h>`, `<stddef.h>`), // 2p (`"<ns>_*.h"`), // 3p (static `src-c.dev/3p/`)]
+!06.SYN :: indent == 4_SP(!tabs) && files == `<ns>_<topic>.{h,c}` (<ns>=repo_pfx) && pub_syms == `<ns>_<topic>_<action>` && zero_arg_fn == `(void)`
 !07.OUT :: build_tree == `var/build/c/` && dist == `var/dist/` && release == `var/release/`

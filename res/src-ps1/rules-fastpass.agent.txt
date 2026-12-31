@@ -15,6 +15,6 @@
 !03.MOD :: strict == `Set-StrictMode -Version Latest` && `$ErrorActionPreference = 'Stop'` && `#Requires -Version 7.0` (or `5.1` if WinPS)
 !04.CMD :: `[CmdletBinding()]` + typed `param(...)` && approved_verbs && full_cmdlets(!aliases: %/?/cd/ls/cat/echo/curl)
 !05.SAF :: !Invoke-Expression(`iex`) && `-LiteralPath` over `-Path` && `$PSScriptRoot` + `Join-Path` && `Write-Output`(data) vs `Write-Error`/`[Console]::Error`
-!06.DEP :: tiers == [# 1p (.NET BCL / PowerShell builtins), # 2p (. "$PSScriptRoot/libag_*.ps1"), # 3p (static `src-ps1.dev/3p/`)] && !Install-Module
-!07.SYN :: indent == 4_SP(!tabs) && files == `libag_<topic>.ps1` && fns == `<Verb>-Libag<Noun>` (or `<topic>_<action>`) && consts == `UPPER_SNAKE` / `$script:`
+!06.DEP :: tiers == [# 1p (.NET BCL / PowerShell builtins), # 2p (. "$PSScriptRoot/<ns>_*.ps1"), # 3p (static `src-ps1.dev/3p/`)] && !Install-Module
+!07.SYN :: indent == 4_SP(!tabs) && files == `<ns>_<topic>.ps1` (<ns>=repo_pfx) && fns == `<Verb>-<Ns><Noun>` (or `<topic>_<action>`) && consts == `UPPER_SNAKE` / `$script:`
 !08.OUT :: artifacts == `var/build/ps1/` && temp_cleanup == `try { ... } finally { Remove-Item -LiteralPath ... -Recurse -Force }` && tool_gate == `PSScriptAnalyzer` + `Parser::ParseFile`

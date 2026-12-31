@@ -12,7 +12,7 @@
 #:: KERNEL_AXIOMS [SRC_PY3_CONSTRAINTS — VIOLATION == HALT]
 !01.LIC :: spdx_hdr == `# SPDX-License-Identifier: GPL-3.0-or-later` && release == ALWAYS(GNU_GPL_v3)
 !02.SCP :: role == BOUNDED_GLUE_ONLY && !giant_python_monolith && !deep_class_hierarchies
-!03.DEP :: imports == [# 1p (stdlib), # 2p (libag_*.py), # 3p (static `src-py3.dev/3p/`)] && stdlib_only_default == TRUE
+!03.DEP :: imports == [# 1p (stdlib), # 2p (<ns>_*.py), # 3p (static `src-py3.dev/3p/`)] && stdlib_only_default == TRUE
 !04.TYP :: type_hints == MANDATORY_ON_ALL_FNS && records == `@dataclass(frozen=True, slots=True)`
-!05.SYN :: indent == 4_SP && files == `libag_<topic>.py` && fns == `<topic>_<action_snake>`
+!05.SYN :: indent == 4_SP && files == `<ns>_<topic>.py` (<ns>=repo_pfx) && fns == `<topic>_<action_snake>`
 !06.OUT :: `PYTHONPYCACHEPREFIX` == `var/build/py3/pycache` (!scattered `__pycache__/`)
